@@ -55,6 +55,9 @@ nav .cta:hover{background:var(--ink);opacity:.85}
 .smk{transform-box:fill-box;transform-origin:center;animation:smk 4s linear infinite;opacity:0}
 @keyframes smk{0%{transform:translate(0,0) scale(.6);opacity:.75}100%{transform:translate(26px,-70px) scale(2.4);opacity:0}}
 .fire{animation:fire .5s ease-in-out infinite alternate}
+.tw{animation:tw 1.3s ease-in-out infinite alternate}
+@keyframes tw{from{opacity:.25}to{opacity:1}}
+#fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 @keyframes fire{from{opacity:.55}to{opacity:1}}
 #detail{transition:opacity .45s}
 .coin{cursor:pointer}
@@ -127,6 +130,7 @@ nav .cta:hover{background:var(--ink);opacity:.85}
 <section id="top" aria-label="Interactive map of Shreya's journey">
 <div class="stage" id="stage">
 <svg id="world" aria-label="Isometric map. Drag to move, zoom in to discover more, click a building to read about it."><g id="cam"></g></svg>
+<canvas id="fx" aria-hidden="true"></canvas>
 <div class="intro" id="intro">
 <div class="me"><img src="me-avatar.jpg" alt="Shreya" width="64" height="64"><h1>Shreya</h1></div>
 <p>Product manager in Bengaluru. Ride the train from Dhanbad to Delhi to Bengaluru. Zoom in anywhere to find the stories, the people and 6 hidden coins.</p>
@@ -135,7 +139,7 @@ nav .cta:hover{background:var(--ink);opacity:.85}
 <div class="score" id="score" aria-live="polite"><span class="dots" id="dots"></span><span id="scoreTxt">0 of 10 stops</span><span class="cn"><i></i><span id="coinTxt">0/6</span></span></div>
 <div class="hint" id="hint">Zoom in to discover more ＋</div>
 <div class="radio" id="radioBox" aria-live="polite"><b><i></i>98.3 Mira FM, your guide</b><span id="radio">Tune in: the train is leaving Dhanbad. Press Start the journey, or zoom in and go coin hunting.</span></div>
-<div class="ctrls"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="reset">Reset</button><button id="motion" aria-pressed="true">Motion on</button></div>
+<div class="ctrls"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="reset">Reset</button><button id="motion" aria-pressed="true">Motion on</button><button id="season" title="Change season">Season</button></div>
 <button class="btn ride" id="ride" aria-pressed="false">🚂 Ride the train</button>
 <aside class="panel" id="panel" aria-live="polite">
 <div class="top"><span id="pWhen"></span><button class="x" id="pClose" aria-label="Close">×</button></div>
@@ -259,6 +263,20 @@ const COINS=[
 const BY={};STOPS.forEach((s,i)=>{s.i=i;BY[s.id]=s});
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
+/* ---------- seasons: picked from the date, or ?season=christmas|winter|spring|monsoon|diwali|classic ---------- */
+const SEASONS={
+christmas:{name:"Christmas",emoji:"🎄",sky:"#24406a",map:{"#9fd6ea":"#5a7fa6","#a6dcf0":"#86a8cc","#a6cc6e":"#eef3f4","#9ac262":"#dfe8eb","#b3d57d":"#f8fbfc","#b9d98a":"#e7eef1","#7fb85a":"#dde7ea","#cbbf92":"#e4e3dc","#e4d2a2":"#ebe6da","#f0e2b6":"#e8edef","#d9c46a":"#e9edee","#b9cf6b":"#e3eaec","#c4d77c":"#e6eced","#4ea6cf":"#9fc6de","#5db3d9":"#bcd9ea","rgba(20,50,10,.2)":"rgba(40,60,90,.18)","rgba(20,50,10,.18)":"rgba(40,60,90,.16)"},tree:["#1f5136","#27603f","#1b4730"],flow:["#c9342f","#e7eef1","#c9342f","#ffc20e"],lit:3.4,lights:["#ff4b3e","#ffc20e","#4cd08a","#5bb4ff","#ff8ad8"],caps:1,xtrees:1,fx:"snow",radio:"Merry Christmas from 98.3 Mira FM! The fairy lights are up, every window is glowing and, for once, it's snowing in Bengaluru. Press Start the journey, or zoom in and go coin hunting."},
+winter:{name:"Winter",emoji:"❄️",sky:"#5a83ad",map:{"#9fd6ea":"#86a9c9","#a6dcf0":"#b0cbe2","#a6cc6e":"#e9f0f1","#9ac262":"#dbe5e8","#b3d57d":"#f5f9fa","#b9d98a":"#e4ecee","#7fb85a":"#d9e4e7","#d9c46a":"#e6ebec","#b9cf6b":"#e1e8ea","#c4d77c":"#e4eaeb","#4ea6cf":"#9fc6de","#5db3d9":"#bcd9ea"},tree:["#2a6543","#336f4a","#25593b"],lit:1.8,caps:1,fx:"snow",radio:"Winter on 98.3 Mira FM: frost on the rooftops and chai on every corner. Press Start the journey, or zoom in and go coin hunting."},
+spring:{name:"Spring",emoji:"🌸",sky:"#7ccbe6",map:{"#a6cc6e":"#a9d870","#9ac262":"#9bd062","#b3d57d":"#bfe38a"},tree:["#4f9b40","#f2a7c3","#5aa845","#f7c1d6"],flow:["#ff6fa8","#ffd166","#b98cf0","#ff9f5a"],fx:"petals",radio:"Spring on 98.3 Mira FM: the blossoms are out and Holi colours are in the air. Press Start the journey, or zoom in and go coin hunting."},
+monsoon:{name:"Monsoon",emoji:"🌧️",sky:"#4f7d96",map:{"#9fd6ea":"#7aa7bd","#a6dcf0":"#9cc2d4","#a6cc6e":"#7fb558","#9ac262":"#70a94c","#b3d57d":"#8cc164","#b9d98a":"#8fc36a","#e9e4d6":"#c9c8c2","#7d7f86":"#5e6168"},tree:["#2f7a32","#3a8a3a","#2a6d2e"],lit:1.6,fx:"rain",radio:"Monsoon on 98.3 Mira FM: the rain's in, the island is greener than ever and the autos are splashing through. Press Start the journey, or zoom in and go coin hunting."},
+diwali:{name:"Diwali",emoji:"🪔",sky:"#2b2f63",map:{"#9fd6ea":"#4b5a93","#a6dcf0":"#7381b8","#a6cc6e":"#b9b56a","#9ac262":"#aaa75c","#b3d57d":"#c6c27a","#b9d98a":"#bfbd78","rgba(20,50,10,.2)":"rgba(40,30,60,.22)"},tree:["#3f7d3a","#4a8a3f","#356f33"],flow:["#ff8a1a","#ffc20e","#e4572e","#ff5fa2"],lit:3.6,lights:["#ffb02e","#ffd84d","#ff7a1a","#fff1b0"],fx:"sparks",radio:"Happy Diwali from 98.3 Mira FM! Every balcony is lit, diyas line the roads and the sky is full of sparks. Press Start the journey, or zoom in and go coin hunting."},
+classic:{name:"Classic",emoji:"☀️",map:{}}};
+const SKEYS=["christmas","winter","spring","monsoon","diwali","classic"];
+const seasonFor=d=>{const m=d.getMonth(),day=d.getDate();if(m===11||(m===0&&day<=6))return "christmas";if(m<=1)return "winter";if(m<=4)return "spring";if(m<=8)return "monsoon";return "diwali"};
+const SQ=new URLSearchParams(location.search).get("season");
+const SKEY=SEASONS[SQ]?SQ:seasonFor(new Date()),SEASON=SEASONS[SKEY];
+let fxSeed=7;const rnd2=()=>(fxSeed=(fxSeed*48271)%2147483647)/2147483647;
+const LITK=SEASON.lit||1;
 const TW=28,TH=14,N=44;
 const P=(x,y,z=0)=>[(x-y)*TW+1300,(x+y)*TH+190-z];
 const pts=a=>a.map(p=>p[0].toFixed(1)+","+p[1].toFixed(1)).join(" ");
@@ -269,17 +287,20 @@ const occ=new Set();const mark=(x1,y1,x2,y2)=>{for(let x=Math.floor(x1);x<Math.c
 
 function box(o){const{x,y,w,d,h,c,z0=0}=o;const t=z0+h;let s="";
 s+=poly([P(x,y+d,z0),P(x+w,y+d,z0),P(x+w,y+d,t),P(x,y+d,t)],sh(c,-.1))+poly([P(x+w,y,z0),P(x+w,y+d,z0),P(x+w,y+d,t),P(x+w,y,t)],sh(c,-.3));
-if(o.win){const lit=o.lit??.2;for(let z=z0+9;z<t-9;z+=11){for(let u=x+.18;u<x+w-.2;u+=.5)s+=poly([P(u,y+d,z),P(u+.3,y+d,z),P(u+.3,y+d,z+6),P(u,y+d,z+6)],rnd()<lit?"#ffe48a":o.win);
+if(o.win){const lit=Math.min(.95,(o.lit??.2)*LITK);for(let z=z0+9;z<t-9;z+=11){for(let u=x+.18;u<x+w-.2;u+=.5)s+=poly([P(u,y+d,z),P(u+.3,y+d,z),P(u+.3,y+d,z+6),P(u,y+d,z+6)],rnd()<lit?"#ffe48a":o.win);
 for(let v=y+.18;v<y+d-.2;v+=.5)s+=poly([P(x+w,v,z),P(x+w,v+.3,z),P(x+w,v+.3,z+6),P(x+w,v,z+6)],rnd()<lit*.7?"#f5d36e":sh(o.win,-.22))}}
 if(o.door)s+=poly([P(x+w*.4,y+d,z0),P(x+w*.6,y+d,z0),P(x+w*.6,y+d,z0+10),P(x+w*.4,y+d,z0+10)],o.door);
 if(o.roof){const rc=o.roof,A=P(x+w/2,y+d/2,t+(o.rh||18)),a=P(x,y,t),b=P(x+w,y,t),cc=P(x+w,y+d,t),dd=P(x,y+d,t);
-s+=poly([a,b,A],sh(rc,.15))+poly([a,dd,A],sh(rc,.05))+poly([dd,cc,A],sh(rc,-.06))+poly([b,cc,A],sh(rc,-.25))}
-else{s+=poly([P(x,y,t),P(x+w,y,t),P(x+w,y+d,t),P(x,y+d,t)],o.top||sh(c,.15));
+s+=poly([a,b,A],sh(rc,.15))+poly([a,dd,A],sh(rc,.05))+poly([dd,cc,A],sh(rc,-.06))+poly([b,cc,A],sh(rc,-.25));if(SEASON.caps){const m=(u,v)=>[(u[0]+A[0]*1.4)/2.4,(u[1]+A[1]*1.4)/2.4];s+=poly([m(a),m(dd),A],"#ffffff")+poly([m(dd),m(cc),A],"#eef3f6")+poly([m(b),m(cc),A],"#d6e0e7")}}
+else{const bld=o.win||o.door||o.sign||o.tank||o.ac;s+=poly([P(x,y,t),P(x+w,y,t),P(x+w,y+d,t),P(x,y+d,t)],SEASON.caps&&bld?"#f6f9fa":(o.top||sh(c,.15)));
 if(o.rim!==false&&h>20)s+=`<polyline points="${pts([P(x,y+d,t),P(x+w,y+d,t),P(x+w,y,t)])}" fill="none" stroke="${sh(c,.35)}" stroke-width="1.5"/>`;
 if(o.tank){const p=P(x+w*.72,y+d*.28,t);s+=`<rect x="${p[0]-6}" y="${p[1]-11}" width="12" height="10" fill="#2a2a2a"/><ellipse cx="${p[0]}" cy="${p[1]-1}" rx="6" ry="3" fill="#2a2a2a"/><ellipse cx="${p[0]}" cy="${p[1]-11}" rx="6" ry="3" fill="#4a4a4a"/>`}
 if(o.ac){for(let k=0;k<o.ac;k++){const u=x+.35+k*.55,v=y+d-.6;if(u+.35<x+w)s+=box({x:u,y:v,w:.35,d:.3,h:5,z0:t,c:"#d9dde2",rim:false})}}
 if(o.pad){const p=P(x+w/2,y+d/2,t);s+=`<ellipse cx="${p[0]}" cy="${p[1]}" rx="${w*16}" ry="${w*8}" fill="none" stroke="#fff" stroke-width="2.5"/>`}
 if(o.sign){const p=P(x+w/2,y+d/2,t),sw=o.sign.t.length*8.6+18;s+=`<line x1="${p[0]-sw/3}" y1="${p[1]}" x2="${p[0]-sw/3}" y2="${p[1]-14}" stroke="#333" stroke-width="2"/><line x1="${p[0]+sw/3}" y1="${p[1]}" x2="${p[0]+sw/3}" y2="${p[1]-14}" stroke="#333" stroke-width="2"/><rect x="${p[0]-sw/2}" y="${p[1]-36}" width="${sw}" height="22" rx="3" fill="${o.sign.bg}" stroke="#111" stroke-width="1.5"/><text x="${p[0]}" y="${p[1]-20}" font-family="Archivo Black,sans-serif" font-size="12" fill="${o.sign.fg||"#fff"}" text-anchor="middle">${o.sign.t}</text>`}}
+if(SEASON.lights&&(o.win||o.roof||o.door)&&h>9){const L=SEASON.lights,z=o.roof?t:t-1.5,edge=[[x,y+d],[x+w,y+d],[x+w,y]];let k=Math.floor((x*7+y*3)*10);
+for(let e=0;e<2;e++){const[a1,b1]=[edge[e],edge[e+1]],len=Math.hypot(b1[0]-a1[0],b1[1]-a1[1]),n=Math.max(2,Math.round(len/.32));for(let q=0;q<=n;q++){const f=q/n,pp=P(a1[0]+(b1[0]-a1[0])*f,a1[1]+(b1[1]-a1[1])*f,z+(q%2?-1.6:0)),col=L[(k++)%L.length];s+=`<circle cx="${pp[0].toFixed(1)}" cy="${pp[1].toFixed(1)}" r="4.2" fill="${col}" opacity=".28"/><circle class="${k%3?"":"tw"}" cx="${pp[0].toFixed(1)}" cy="${pp[1].toFixed(1)}" r="1.9" fill="${col}"/>`}}
+if(h>60){for(const [cx,cy] of [[x,y+d],[x+w,y+d],[x+w,y]]){for(let zz=t-8;zz>z0+8;zz-=9){const pp=P(cx,cy,zz),col=L[(k++)%L.length];s+=`<circle cx="${pp[0].toFixed(1)}" cy="${pp[1].toFixed(1)}" r="1.7" fill="${col}"/>`}}}}
 return s}
 
 const items=[];const add=(key,svg,stop)=>items.push({key,svg,stop});
@@ -389,12 +410,16 @@ B({x:27,y:35.5,w:3,d:3,h:64,c:"#387ed1",win:"#d8e9ff",lit:.3,tank:1},"zfh");
 B({x:21,y:36,w:2,d:2,h:22,c:"#f6efe0",roof:"#3fa16a",rh:14});B({x:33,y:35.5,w:2,d:1.6,h:30,c:"#e9e1f5",win:"#9aa",ac:2});B({x:35.5,y:29.5,w:1.4,d:1.4,h:18,c:"#ffe2c7",roof:"#c4473a",rh:12});
 
 COINS.forEach(c=>mark(c.g[0]-.3,c.g[1]-.3,c.g[0]+.3,c.g[1]+.3));
-const TREE=["#3f8a3a","#4f9b40","#5aa845"],FLOW=["#e58fb5","#9b7fd6","#f08a3c","#f2c94c"];
+const TREE=SEASON.tree||["#3f8a3a","#4f9b40","#5aa845"],FLOW=SEASON.flow||["#e58fb5","#9b7fd6","#f08a3c","#f2c94c"];
+if(SEASON.xtrees){[[28.2,21.6,1.25],[24.3,37.4,1.6],[9.4,25.6,1],[26.6,11.6,1],[36.8,22.2,1.1],[19.8,27.2,.9]].forEach(([x,y,k])=>{mark(x-.6,y-.6,x+.6,y+.6);const b=P(x,y),L=SEASON.lights;let g=`<ellipse cx="${b[0]+12}" cy="${b[1]+3}" rx="${20*k}" ry="${8*k}" fill="rgba(40,60,90,.2)"/><rect x="${b[0]-3*k}" y="${b[1]-10*k}" width="${6*k}" height="${10*k}" fill="#6b4a2f"/>`;
+[[0,26,22],[16,21,19],[30,16,16],[42,11,13]].forEach(([u,r,hh],li)=>{const yb=b[1]-10*k-u*k;g+=`<path d="M${b[0]-r*k} ${yb} L${b[0]} ${yb-hh*k*1.7} L${b[0]+r*k} ${yb} Q${b[0]} ${yb+6*k} ${b[0]-r*k} ${yb}z" fill="${["#1f5c38","#236a3f","#287646","#2e8250"][li]}"/><path d="M${b[0]-r*k*.55} ${yb-hh*k*.55} L${b[0]} ${yb-hh*k*1.7} L${b[0]+r*k*.2} ${yb-hh*k*1.2}z" fill="#ffffff" opacity=".85"/>`;for(let q=0;q<5;q++){const f=(q+.5)/5-.5,cx=b[0]+f*2*r*k*.9,cy=yb-2*k+Math.abs(f)*-3*k;g+=`<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${6*k}" fill="${L[(q+li)%L.length]}" opacity=".25"/><circle class="${(q+li)%2?"tw":""}" cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${2.3*k}" fill="${L[(q+li)%L.length]}"/>`}});
+const st=b[1]-10*k-42*k-13*k*1.7;g+=`<circle cx="${b[0]}" cy="${st}" r="${10*k}" fill="#ffd84d" opacity=".35"/><path class="tw" d="${[0,1,2,3,4,5,6,7,8,9].map(i=>{const a=-Math.PI/2+i*Math.PI/5,rr=(i%2?2.6:6.5)*k;return (i?"L":"M")+(b[0]+rr*Math.cos(a)).toFixed(1)+" "+(st+rr*Math.sin(a)).toFixed(1)}).join("")}z" fill="#ffd84d" stroke="#b8860b" stroke-width=".8"/>`;
+[[-.9,.25,"#c9342f"],[.7,.4,"#2f5d9e"],[.1,.75,"#ffc20e"]].forEach(([dx,dy,c])=>{const q=P(x+dx*.6,y+dy*.6);g+=`<rect x="${q[0]-5*k}" y="${q[1]-8*k}" width="${10*k}" height="${8*k}" fill="${c}" stroke="#111" stroke-width=".6"/><rect x="${q[0]-1.2*k}" y="${q[1]-8*k}" width="${2.4*k}" height="${8*k}" fill="#fff"/>`});add(x+y+.3,g)})}
 for(let i=0;i<1300;i++){const x=1+rnd()*42,y=1+rnd()*42,key=Math.floor(x)+","+Math.floor(y);if(occ.has(key))continue;
 const city=x>13&&y>13;if(rnd()>(city?.85:.5))continue;
 const b=P(x,y),r=6+rnd()*5,fl=city&&rnd()<.22,col=fl?FLOW[Math.floor(rnd()*4)]:TREE[Math.floor(rnd()*3)];
 shadows+=`<ellipse cx="${b[0]+10}" cy="${b[1]+2}" rx="${r*1.1}" ry="${r*.5}" fill="rgba(20,50,10,.18)"/>`;
-add(x+y,`<line x1="${b[0]}" y1="${b[1]}" x2="${b[0]}" y2="${b[1]-10}" stroke="#6b4a2f" stroke-width="2.5"/><circle cx="${b[0]}" cy="${b[1]-12-r*.4}" r="${r}" fill="${col}"/><circle cx="${b[0]-r*.3}" cy="${b[1]-14-r*.6}" r="${r*.55}" fill="${sh(col,.25)}"/>`);occ.add(key)}
+add(x+y,`<line x1="${b[0]}" y1="${b[1]}" x2="${b[0]}" y2="${b[1]-10}" stroke="#6b4a2f" stroke-width="2.5"/><circle cx="${b[0]}" cy="${b[1]-12-r*.4}" r="${r}" fill="${col}"/><circle cx="${b[0]-r*.3}" cy="${b[1]-14-r*.6}" r="${r*.55}" fill="${sh(col,.25)}"/>`+(SEASON.caps?`<ellipse cx="${b[0]-r*.15}" cy="${b[1]-12-r*1.1}" rx="${r*.75}" ry="${r*.45}" fill="#fbfdfe"/>`:"")+(SEASON.lights&&city&&rnd2()<.3?[0,1,2,3,4].map(q=>{const a=q*1.3+.4,cx=b[0]+Math.cos(a)*r*.75,cy=b[1]-12-r*.4+Math.sin(a)*r*.55;return `<circle class="${q%2?"tw":""}" cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="1.6" fill="${SEASON.lights[q%SEASON.lights.length]}"/>`}).join(""):""));occ.add(key)}
 
 items.sort((a,b)=>a.key-b.key);
 const thumbs={};
@@ -406,6 +431,7 @@ const pinSvg=(s,on,done)=>{const w=s.chip.length*8.2+30;return `<line x1="0" y1=
 STOPS.forEach(s=>{const p=P(s.at[0],s.at[1],s.at[2]);html+=`<g class="pin" data-stop="${s.id}" style="cursor:pointer" transform="translate(${p[0].toFixed(1)},${p[1].toFixed(1)})">${pinSvg(s,false,false)}</g>`});
 {const p=P(24.9,27.55,58);html+=`<g class="jpin" data-stop="junction" style="cursor:pointer" transform="translate(${p[0].toFixed(1)},${p[1].toFixed(1)})"><line x1="0" y1="0" x2="0" y2="-14" stroke="#111" stroke-width="2"/><rect x="-92" y="-50" width="184" height="36" rx="6" fill="#ffc20e" stroke="#111" stroke-width="2.5"/><text x="0" y="-26.5" font-family="Archivo Black,sans-serif" font-size="15" fill="#111" text-anchor="middle">🚉 Projects Junction</text></g>`}
 html+="</g>";
+{const M=SEASON.map||{};const ks=Object.keys(M);if(ks.length){const re=new RegExp(ks.map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("|"),"g");html=html.replace(re,m=>M[m]);for(const k in thumbs)thumbs[k]=thumbs[k].replace(re,m=>M[m])}}
 const cam=document.getElementById("cam");cam.innerHTML=html;
 
 /* zoom-in detail layer */
@@ -506,6 +532,15 @@ svg.addEventListener("dblclick",e=>{const r=stage.getBoundingClientRect(),cx=e.c
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){close();toast.classList.remove("show")}if(!active)return;if(e.key==="ArrowRight"&&STOPS[BY[active].i+1])open(STOPS[BY[active].i+1].id);if(e.key==="ArrowLeft"&&BY[active].i>0)open(STOPS[BY[active].i-1].id)});
 const ro=new ResizeObserver(()=>{if(!active){V=home();G=null;apply()}});ro.observe(stage);
 renderScore();V=home();apply();requestAnimationFrame(tick);
+/* season runtime */
+if(SEASON.sky)stage.style.background=(SKEY==="christmas"||SKEY==="diwali"?"radial-gradient(ellipse at 50% 40%,transparent 45%,rgba(8,14,40,.55)),":"")+SEASON.sky;
+if(SEASON.radio)radio.textContent=SEASON.radio;
+{const sb=document.getElementById("season");sb.textContent=SEASON.emoji+" "+SEASON.name;sb.setAttribute("aria-label","Season: "+SEASON.name+". Switch season");sb.onclick=()=>{const n=SKEYS[(SKEYS.indexOf(SKEY)+1)%SKEYS.length],u=new URL(location.href);u.searchParams.set("season",n);location.href=u.toString()}}
+(()=>{const kind=SEASON.fx,cv=document.getElementById("fx");if(!kind)return;const cx=cv.getContext("2d"),reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;let W=0,H=0,dpr=1;const fit=()=>{dpr=Math.min(2,devicePixelRatio||1);W=stage.clientWidth;H=stage.clientHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)};fit();addEventListener("resize",fit);
+const n={snow:140,rain:180,petals:46,sparks:70}[kind],P2=[];const mk=(y)=>({x:Math.random()*W,y:y??Math.random()*H,r:kind==="snow"?1+Math.random()*2.6:kind==="petals"?3+Math.random()*3:1+Math.random()*1.6,v:kind==="rain"?9+Math.random()*5:kind==="snow"?.4+Math.random()*.9:kind==="petals"?.6+Math.random()*.7:-.3-Math.random()*.6,ph:Math.random()*6.28,c:["#ff9fc4","#ffd1e1","#ffffff","#ffb3cf"][Math.floor(Math.random()*4)],h:["#ffd84d","#ff9a2e","#fff1b0","#ff5fa2"][Math.floor(Math.random()*4)]});for(let i=0;i<n;i++)P2.push(mk());
+const draw=()=>{cx.clearRect(0,0,W,H);for(const p of P2){if(kind==="snow"){cx.fillStyle="rgba(255,255,255,.85)";cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.28);cx.fill()}else if(kind==="rain"){cx.strokeStyle="rgba(220,235,245,.55)";cx.lineWidth=1.2;cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(p.x-2,p.y+12);cx.stroke()}else if(kind==="petals"){cx.fillStyle=p.c;cx.beginPath();cx.ellipse(p.x,p.y,p.r,p.r*.55,p.ph,0,6.28);cx.fill()}else{cx.fillStyle=p.h;cx.globalAlpha=.5+.5*Math.sin(p.ph*3);cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.28);cx.fill();cx.globalAlpha=1}}};
+const step=()=>{if(!stage.classList.contains("still")){for(const p of P2){p.ph+=.02;p.y+=p.v;p.x+=kind==="rain"?-.35:Math.sin(p.ph)*(kind==="petals"?.9:.35);if(p.y>H+10&&p.v>0)Object.assign(p,mk(-10));if(p.y<-10&&p.v<0)Object.assign(p,mk(H+10))}draw()}requestAnimationFrame(step)};
+draw();if(!reduce)requestAnimationFrame(step)})();
 }
 </script>
 </body>

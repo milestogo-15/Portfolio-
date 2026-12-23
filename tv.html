@@ -28,7 +28,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .lights svg{width:100%;height:40px;display:block}
 .bulb{animation:tw 1.4s ease-in-out infinite alternate}
 @keyframes tw{from{opacity:.35}to{opacity:1}}
-.stage{position:relative;z-index:2;max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items:end;padding-top:40px}
+.stage{position:relative;z-index:2;max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:28px;align-items:end;padding-top:40px}
 /* TV */
 .tvwrap{display:flex;flex-direction:column;align-items:center}
 .tv{position:relative;width:min(100%,720px);aspect-ratio:4/3.25;background:linear-gradient(#5a4a3e,#3b2f27);border-radius:28px 28px 22px 22px;padding:26px 120px 26px 26px;box-shadow:0 30px 60px rgba(0,0,0,.55),inset 0 2px 0 rgba(255,255,255,.12),inset 0 -6px 0 rgba(0,0,0,.3)}
@@ -49,9 +49,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .knob{width:52px;height:52px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#bcae9c,#6c5d4e);box-shadow:0 3px 0 #241c17;position:relative;border:0}
 .knob::after{content:"";position:absolute;left:50%;top:6px;width:4px;height:16px;margin-left:-2px;background:#2a211b;border-radius:2px}
 .knob.sm{width:40px;height:40px}
-.pwr{margin-top:auto;width:58px;height:30px;border-radius:6px;border:2px solid #1d1611;background:#2a211b;color:#f3eadb;font-size:11px;font-weight:700;letter-spacing:1px}
+.pwr{display:flex;align-items:center;justify-content:center;margin-top:auto;width:58px;height:30px;border-radius:6px;border:2px solid #1d1611;background:#2a211b;color:#f3eadb;font-size:11px;font-weight:700;letter-spacing:1px}
 .pwr .led{display:inline-block;width:7px;height:7px;border-radius:50%;background:#511;margin-right:5px;vertical-align:1px}
-.pwr[aria-pressed=true] .led{background:#ff3b2f;box-shadow:0 0 8px #ff3b2f}
+.pwr .led{background:#ff3b2f;box-shadow:0 0 8px #ff3b2f}
 .legs{display:flex;justify-content:space-between;width:min(80%,560px);height:14px}
 .legs i{width:30px;background:#2a1d15;border-radius:0 0 6px 6px}
 /* player */
@@ -64,15 +64,17 @@ button{font:inherit;color:inherit;cursor:pointer}
 .lcd{min-width:170px;height:34px;border-radius:4px;background:#061a10;color:#61ff88;font:24px VT323,monospace;display:flex;align-items:center;justify-content:center;text-shadow:0 0 6px #2bff5f;letter-spacing:1px;padding:0 10px;white-space:nowrap}
 .pbtn{width:38px;height:28px;border-radius:5px;border:1px solid #000;background:#34343a;color:#ddd;font-size:13px}
 .pbtn:hover{background:#45454d}
+.pbtn.ej{width:auto;padding:0 12px;font-weight:700}
+.pbtn.ej[disabled]{opacity:.35;cursor:default}
 /* shelf */
 .shelfwrap{align-self:stretch;display:flex;flex-direction:column;justify-content:flex-end}
 .shelfh{font-family:"Archivo Black";font-size:15px;letter-spacing:1px;margin:0 0 10px;opacity:.85}
-.shelf{display:grid;grid-template-columns:1fr 1fr;gap:14px 14px;padding:16px 14px 18px;background:linear-gradient(#5c3f2c,#4a3223);border-radius:8px;box-shadow:inset 0 -10px 0 #3a271b,0 18px 30px rgba(0,0,0,.45)}
+.shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:16px 14px 18px;background:linear-gradient(#5c3f2c,#4a3223);border-radius:8px;box-shadow:inset 0 -10px 0 #3a271b,0 18px 30px rgba(0,0,0,.45)}
 .case{container-type:inline-size;position:relative;aspect-ratio:3/4.1;border:0;border-radius:4px 6px 6px 4px;padding:0;text-align:left;overflow:hidden;box-shadow:-5px 0 0 rgba(0,0,0,.35) inset,0 6px 12px rgba(0,0,0,.45);transition:transform .25s,box-shadow .25s}
 .case:hover{transform:translateY(-6px) rotate(-1.5deg);box-shadow:-5px 0 0 rgba(0,0,0,.35) inset,0 14px 18px rgba(0,0,0,.5)}
 .case.out{transform:translateY(-14px) scale(1.04);box-shadow:0 0 0 3px #ffc20e,0 16px 24px rgba(0,0,0,.55)}
 .case .cv{position:absolute;inset:0;padding:12% 11% 10% 14%;display:flex;flex-direction:column}
-.case .no{font:22px VT323,monospace;opacity:.85;line-height:1}
+.case .no{font:17cqw VT323,monospace;opacity:.85;line-height:1;white-space:nowrap}
 .case .ti{font-family:"Archivo Black";font-size:10.5cqw;line-height:1.02;margin-top:auto;text-transform:uppercase}
 .case .su{font-size:11px;opacity:.85;margin-top:5px}
 .case .rib{position:absolute;top:0;left:0;bottom:0;width:9%;background:rgba(0,0,0,.35)}
@@ -103,6 +105,21 @@ button{font:inherit;color:inherit;cursor:pointer}
 .contact .row{display:flex;gap:6%;align-items:center;margin-top:3%}
 .contact .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .contact .links a{background:#ffc20e;color:#111;font-weight:700;text-decoration:none;padding:8px 12px;border-radius:6px;font-size:14px}
+.case.pulse{animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 4px #ffc20e,0 10px 18px rgba(0,0,0,.5)}}
+.nav{position:absolute;top:0;bottom:0;width:13%;border:0;background:none;color:#fff;font-size:clamp(30px,5vw,54px);opacity:.55;z-index:4;display:flex;align-items:center;justify-content:center}
+.nav:hover{opacity:1;background:linear-gradient(90deg,rgba(0,0,0,.35),transparent)}.nav.r:hover{background:linear-gradient(270deg,rgba(0,0,0,.35),transparent)}
+.nav.l{left:0}.nav.r{right:0}.nav[hidden]{display:none}
+.foot{position:absolute;left:7%;right:7%;bottom:5%;z-index:4;display:flex;align-items:center;gap:10px;font:20px VT323,monospace}
+.dots{display:flex;gap:6px}.dots button{width:30px;height:8px;border:0;border-radius:4px;background:rgba(255,255,255,.25);padding:0}
+.dots button.on{background:#ffc20e}.dots button.done{background:rgba(255,194,14,.55)}
+.foot .lbl{margin-left:auto;opacity:.85;white-space:nowrap}
+.scene{padding-bottom:calc(6% + 34px)!important}
+.upnext{align-items:center;justify-content:center;text-align:center;gap:10px}
+.upnext .mini{width:110px;aspect-ratio:3/4.1;border-radius:4px;padding:10px;text-align:left;display:flex;flex-direction:column;justify-content:flex-end;font-family:"Archivo Black";font-size:14px;line-height:1.05;text-transform:uppercase;box-shadow:0 8px 16px rgba(0,0,0,.5)}
+.upnext .row2{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.upnext button{background:#ffc20e;color:#111;border:0;border-radius:6px;padding:9px 14px;font-weight:700}
+.upnext button.ghost{background:rgba(255,255,255,.12);color:#f3eadb}
 .help{position:relative;z-index:2;max-width:1180px;margin:22px auto 0;font-size:14px;opacity:.75;text-align:center}
 @media(max-width:900px){
 .stage{grid-template-columns:1fr;padding-top:20px}
@@ -114,7 +131,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .scene ul{font-size:12px}.scene li:nth-child(n+4){display:none}
 .menu li button{padding:4px 8px}
 }
-@media(max-width:520px){.shelf{grid-template-columns:repeat(2,1fr)}.pbtn.hide-s{display:none}.tv{aspect-ratio:4/5.2}.lights{top:128px}.scene .when{font-size:19px}.scene h3{font-size:20px}.scene .role{font-size:12.5px}.osd{font-size:19px}.scr{padding:calc(5% + 24px) 6% 5%}.menu h2{font-size:24px}}
+@media(max-width:520px){.shelf{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:12px 10px}.case .su{display:none}.foot .lg{display:none}.foot{font-size:17px}.dots button{width:20px}.pbtn.hide-s{display:none}.tv{aspect-ratio:4/5.2}.lights{top:128px}.scene .when{font-size:19px}.scene h3{font-size:20px}.scene .role{font-size:12.5px}.osd{font-size:19px}.scr{padding:calc(5% + 24px) 6% 5%}.menu h2{font-size:24px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -131,49 +148,53 @@ button{font:inherit;color:inherit;cursor:pointer}
     <canvas id="static" aria-hidden="true"></canvas>
     <div class="fxl scan"></div><div class="fxl glass"></div>
    </div></div>
-   <div class="side"><div class="grille"></div><button class="knob" id="chUp" aria-label="Next chapter"></button><button class="knob sm" id="chDn" aria-label="Previous chapter"></button><button class="pwr" id="power" aria-pressed="false"><span class="led"></span>POWER</button></div>
+   <div class="side" aria-hidden="true"><div class="grille"></div><span class="knob"></span><span class="knob sm"></span><span class="pwr" aria-pressed="true"><span class="led"></span>POWER</span></div>
   </div>
   <div class="legs"><i></i><i></i></div>
   <div class="player">
    <div class="lcd" id="lcd">NO DISC</div>
    <div class="tray"><div class="disc" id="disc"></div></div>
-   <button class="pbtn" id="bPrev" aria-label="Previous chapter">⏮</button>
-   <button class="pbtn" id="bMenu" aria-label="Disc menu">☰</button>
-   <button class="pbtn" id="bNext" aria-label="Next chapter">⏭</button>
-   <button class="pbtn hide-s" id="bEject" aria-label="Eject disc">⏏</button>
+   <button class="pbtn ej" id="bEject">⏏ Eject</button>
   </div>
  </div>
  <div class="shelfwrap">
-  <p class="shelfh">PICK A DISC ↓</p>
+  <p class="shelfh">PICK A DISC. IT PLAYS ON ITS OWN.</p>
   <div class="shelf" id="shelf"></div>
  </div>
 </div>
-<p class="help">Click a disc to play it. Use ⏮ ⏭ or the arrow keys to change chapters, ☰ for the disc menu and ⏏ to eject.</p>
+<p class="help">Pick any disc and sit back: it plays through by itself. Tap ‹ › on the screen, or use the arrow keys, to skip.</p>
 </div>
 
 <script>
 {
 const DISCS=[
-{id:"school",no:"01",title:"School Days",sub:"Dhanbad · 2017 to 2019",bg:"linear-gradient(160deg,#2f5d4a,#1d3b2f)",fg:"#f3eadb",art:"#ffc20e",
- ch:[{when:"Class 10 · 2017",title:"De Nobili School, Sijua",role:"Class 10 · 92.3%",pts:["Finished Class 10 at De Nobili School in Sijua with 92.3%.","A Jesuit school in the coal belt west of Dhanbad city, with collieries right next door."]},
- {when:"Class 12",title:"Rajkamal Saraswati Vidya Mandir",role:"Class 12 · 96%",pts:["Finished Class 12 at Rajkamal Saraswati Vidya Mandir in Dhanbad with 96%.","Then left the coal town for college in Delhi."]}]},
-{id:"delhi",no:"02",title:"The Delhi Years",sub:"University of Delhi · 2019 to 2022",bg:"linear-gradient(160deg,#9c3b2a,#5e1f17)",fg:"#fbe9d8",art:"#f3c58d",
- ch:[{when:"2019 to 2022",title:"Satyawati College, University of Delhi",role:"B.A. (Hons) Economics · 8.3 CGPA",pts:["B.A. (Hons) Economics at Satyawati College, a University of Delhi college in Ashok Vihar, North Delhi."]},
+{id:"origins",no:"01",title:"Origins",sub:"Dhanbad · school",bg:"linear-gradient(160deg,#2f5d4a,#1d3b2f)",fg:"#f3eadb",art:"#ffc20e",
+ ch:[{when:"Class 10 · 2017",title:"De Nobili School, Sijua",role:"Class 10 · 92.3%",pts:["Grew up in Dhanbad, in the coal belt of Jharkhand.","Finished Class 10 at De Nobili School in Sijua with 92.3%, a Jesuit school with collieries right next door."]},
+ {when:"Class 12",title:"Rajkamal Saraswati Vidya Mandir",role:"Class 12 · 96%",pts:["Finished Class 12 at Rajkamal Saraswati Vidya Mandir in Dhanbad with 96%.","Then packed up and left the coal town for college in Delhi."]}]},
+{id:"college",no:"02",title:"College",sub:"University of Delhi · 2019 to 2022",bg:"linear-gradient(160deg,#9c3b2a,#5e1f17)",fg:"#fbe9d8",art:"#f3c58d",
+ ch:[{when:"2019 to 2022",title:"Satyawati College, University of Delhi",role:"B.A. (Hons) Economics · 8.3 CGPA",pts:["Three years of economics at Satyawati College in Ashok Vihar, North Delhi.","Where I learned to think in incentives, markets and data."]},
  {when:"2021",title:"HPAIR, Harvard",role:"Selected delegate",pts:["Selected for the Harvard Project for Asian and International Relations (HPAIR) from 100,000+ Asia-Pacific applicants."]}]},
 {id:"intern",no:"03",title:"Internship",sub:"Khatabook · 2022",bg:"linear-gradient(160deg,#2d6be4,#173c8a)",fg:"#eef4ff",art:"#ffd27a",
- ch:[{when:"Jan 2022 to May 2022",title:"Khatabook, Bengaluru",role:"User Research Intern",pts:["Analyzed 1,000+ users with SQL and Tableau to find why loans were dropping off.","The findings fed into lending and feature decisions on Buy Now Pay Later and bill discounting."]}]},
-{id:"work",no:"04",title:"The Day Job",sub:"ANACITY → Paybooks · 2022 to now",bg:"linear-gradient(160deg,#e4572e,#7a2412)",fg:"#fff3e8",art:"#ffc20e",
- ch:[{when:"Jul 2022 to May 2025",title:"ANACITY (ANAROCK)",role:"Associate Product Manager I and II · HSR Layout",pts:["Built a post-possession mobile and web platform from scratch for developers including Mahindra Lifespaces, Birla, Signature Global, Auro Realty and Puravankara.","Led the ground-up launch of the BNW UAE post-sales app.","Drove the residential-to-commercial pivot, ANACITY Business, which brought in clients like Nucleus Office Parks (Blackstone).","Reworked the Ads UX flow, lifting leads by 40% the next quarter; the app redesign converted 6 white-label clients in India and 5 in the UAE.","Integrated SmartQ into the SPARK employee app so 40,000+ users could order food in-app."]},
- {when:"2025 to present",title:"Paybooks (acquired by TransPerfect)",role:"Associate Product Manager · Church Street",pts:["Replaced Workday, which cost $2M a year, by building the Time Off and Long Term Leave modules from scratch: data model, leave accrual service and eligibility rules. Also built Time Entry.","Owns Performance and Appraisals, the Performance Improvement Plan (PIP) and Recruitment, including an AI-powered applicant tracking workflow.","Localized the HCM modules for 15,000 employees across 150 locations in 50 countries.","Designed the business process engine that routes every leave, onboarding and HR request to the right approver for each country."]}]},
-{id:"projects",no:"05",title:"Side Projects",sub:"Things I built myself",bg:"linear-gradient(160deg,#8a63d2,#3e2577)",fg:"#f3ecff",art:"#ff3d9a",
- ch:[{when:"Project",title:"AI Anna · Daily Kannada",role:"Spoken Kannada course",pts:["A 14-chapter spoken Kannada course where the AI tutor Anna holds spoken conversations that learners answer from English prompts.","Lessons on letters, numbers and words, with streaks and XP."],link:"https://learning-with-ai-anna.vercel.app/"},
- {when:"Project",title:"Abstractions: From Transistors to Transformers",role:"Interactive atlas of computing history",pts:["Computing history from 1400 to 2025, told through the people and places behind it.","A globe, a timeline, historical trails and a trivia quiz."],link:"https://transistor-to-transformer.vercel.app/"},
- {when:"Project",title:"indiaciv: India as a strategy game",role:"India's economy as a Civ-style hex map",pts:["Every district on a hex map, built from public data, with yields like a strategy game: population, food, production, science, culture and GDP as gold.","An India version of Andrej Karpathy's usaciv."],link:"https://indiaciv-six.vercel.app/"},
- {when:"Project",title:"Goal-Based Investing Planner",role:"For Zerodha Fund House products",pts:["Add your goals and it allocates across Zerodha Fund House funds, with inflation-adjusted projections and a plain-language education layer.","An independent personal project, not affiliated with Zerodha Fund House."],link:"https://zerodha-goal-planner.lovable.app"}]},
-{id:"contact",no:"06",title:"Say Hi",sub:"Bonus disc",bg:"linear-gradient(160deg,#ffc20e,#e89a00)",fg:"#111",art:"#111",contact:1,ch:[{when:"Bonus feature",title:"Let's build something",role:"Based in Bengaluru"}]}
+ ch:[{when:"Jan 2022 to May 2022",title:"Khatabook, Bengaluru",role:"User Research Intern",pts:["My first product work: finding out why small-shop owners dropped off before taking loans.","Analysed 1,000+ users with SQL and Tableau.","The findings fed into lending and feature decisions on Buy Now Pay Later and bill discounting."]}]},
+{id:"first",no:"04",title:"First Job",sub:"ANACITY · 2022 to 2025",bg:"linear-gradient(160deg,#e4572e,#7a2412)",fg:"#fff3e8",art:"#ffc20e",
+ ch:[{when:"0 → 1 · 2022",title:"A platform from scratch",role:"Associate Product Manager · ANACITY (ANAROCK)",pts:["Built a post-possession mobile and web platform from a blank page for real-estate developers.","Clients included Mahindra Lifespaces, Birla, Signature Global, Auro Realty and Puravankara."]},
+ {when:"0 → 1 · UAE",title:"The BNW UAE app",role:"Ground-up launch",pts:["Led the launch of the BNW UAE post-sales app from nothing, owning the roadmap, the PRDs and every shipped feature."]},
+ {when:"0 → 1 · the pivot",title:"ANACITY Business",role:"Residential to commercial",pts:["Drove the pivot from apartments to office parks, which became ANACITY Business.","Brought in clients like Nucleus Office Parks (Blackstone).","Integrated SmartQ into the SPARK employee app so 40,000+ people could order food in-app."]},
+ {when:"Growth",title:"Redesign and the Ads flow",role:"Associate Product Manager II",pts:["Reworked the Ads UX flow, lifting leads by 40% the next quarter.","Owned the app redesign that converted 6 white-label clients in India and 5 in the UAE."]}]},
+{id:"now",no:"05",title:"Right Now",sub:"Paybooks · 2025 to now",bg:"linear-gradient(160deg,#1d3557,#0b1a2e)",fg:"#eef4ff",art:"#5bb4ff",
+ ch:[{when:"0 → 1 · 2025",title:"Replacing Workday",role:"Associate Product Manager · Paybooks (acquired by TransPerfect)",pts:["The company was paying $2M a year for Workday.","Built the Time Off, Long Term Leave and Time Entry modules from scratch to replace it, owning the data model, the leave accrual service and the eligibility rules."]},
+ {when:"AI",title:"AI applicant tracking",role:"Recruitment",pts:["Owns the Recruitment module, including an AI-powered applicant tracking workflow."]},
+ {when:"Scale",title:"Built for 50 countries",role:"15,000 employees · 150 locations",pts:["Designed the business process engine that routes every request to the right approver for each employee's country.","Localised the modules for 15,000 employees across 150 locations in 50 countries."]}]},
+{id:"projects",no:"06",title:"AI and Side Projects",sub:"Things I built myself",bg:"linear-gradient(160deg,#8a63d2,#3e2577)",fg:"#f3ecff",art:"#ff3d9a",
+ ch:[{when:"AI · live",title:"AI Anna · Daily Kannada",role:"Spoken Kannada course",pts:["A 14-chapter spoken Kannada course where the AI tutor Anna holds spoken conversations that learners answer from English prompts.","Lessons on letters, numbers and words, with streaks and XP."],link:"https://learning-with-ai-anna.vercel.app/"},
+ {when:"AI · prototype",title:"RJ Mira",role:"An AI radio jockey on Sarvam's speech APIs",pts:["An AI RJ that hosts icebreaker games and reacts to players, built as a pitch prototype for a voice-first social app."]},
+ {when:"Live",title:"indiaciv: India as a strategy game",role:"India's economy as a Civ-style hex map",pts:["Every district on a hex map, built from public data, with yields like a strategy game: population, food, production, science, culture and GDP as gold.","An India version of Andrej Karpathy's usaciv."],link:"https://indiaciv-six.vercel.app/"},
+ {when:"Live",title:"Abstractions: From Transistors to Transformers",role:"Interactive atlas of computing history",pts:["Computing history from 1400 to 2025, told through the people and places behind it, with a globe, a timeline, trails and a quiz."],link:"https://transistor-to-transformer.vercel.app/"},
+ {when:"Live",title:"Goal-Based Investing Planner",role:"For Zerodha Fund House products",pts:["Add your goals and it allocates across Zerodha Fund House funds, with inflation-adjusted projections.","An independent personal project, not affiliated with Zerodha Fund House."],link:"https://zerodha-goal-planner.lovable.app"}]},
+{id:"contact",no:"07",title:"Say Hi",sub:"Bonus disc",bg:"linear-gradient(160deg,#ffc20e,#e89a00)",fg:"#111",art:"#111",contact:1,ch:[{when:"Bonus feature",title:"Let's build something",role:"Based in Bengaluru"}]}
 ];
 const $=id=>document.getElementById(id);
-const scr=$("scr"),screen=$("screen"),osd=$("osd"),lcd=$("lcd"),disc=$("disc"),cv=$("static"),power=$("power");
+const scr=$("scr"),screen=$("screen"),osd=$("osd"),lcd=$("lcd"),disc=$("disc"),cv=$("static");
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -188,45 +209,44 @@ const cx=cv.getContext("2d");let noiseOn=false;
 function noise(){if(!noiseOn)return;const w=cv.width=160,h=cv.height=120,img=cx.createImageData(w,h);for(let i=0;i<img.data.length;i+=4){const v=Math.random()*255|0;img.data[i]=img.data[i+1]=img.data[i+2]=v;img.data[i+3]=255}cx.putImageData(img,0,0);requestAnimationFrame(noise)}
 function staticBurst(ms,cb){if(reduce){cb();return}noiseOn=true;cv.style.opacity=1;noise();setTimeout(()=>{noiseOn=false;cv.style.opacity=0;cb()},ms)}
 
-let on=false,cur=null,chap=-1,timer=null,bounceRaf=null;
+let cur=null,chap=-1,timer=null,bounceRaf=null,count=null,paused=false;
 const setOsd=t=>{osd.textContent=t};
-function stopTimers(){clearInterval(timer);timer=null;cancelAnimationFrame(bounceRaf)}
-function idle(){stopTimers();cur=null;chap=-1;lcd.textContent="NO DISC";setOsd("");
- scr.className="scr idle";scr.innerHTML=`<div class="bounce" id="bnc">SHREYA</div><div class="hintline">Pick a disc from the shelf →</div>`;
+const ej=$("bEject");
+function stopTimers(){clearInterval(timer);timer=null;clearInterval(count);count=null;cancelAnimationFrame(bounceRaf)}
+function shelfPulse(v){const f=document.querySelector(".case");if(f)f.classList.toggle("pulse",v)}
+function idle(){stopTimers();cur=null;chap=-1;lcd.textContent="NO DISC";setOsd("");ej.disabled=true;shelfPulse(true);
+ const arrow=innerWidth<900?"↓":"→";
+ scr.className="scr idle";scr.innerHTML=`<div class="bounce" id="bnc">SHREYA</div><div class="hintline">Pick a disc ${arrow}</div>`;
  const b=$("bnc"),cols=["#ffc20e","#ff5fa2","#4cd08a","#5bb4ff","#ff7a1a"];let x=20,y=20,vx=1.3,vy=1.1,ci=0;b.style.color=cols[0];
  const step=()=>{const W=scr.clientWidth-b.offsetWidth,H=scr.clientHeight-b.offsetHeight;x+=vx;y+=vy;let hit=false;if(x<0||x>W){vx*=-1;x=Math.max(0,Math.min(W,x));hit=true}if(y<0||y>H){vy*=-1;y=Math.max(0,Math.min(H,y));hit=true}if(hit){ci=(ci+1)%cols.length;b.style.color=cols[ci]}b.style.transform=`translate(${x}px,${y}px)`;bounceRaf=requestAnimationFrame(step)};
- if(reduce){b.style.transform="translate(30px,30px)"}else step()}
-function setPower(v){on=v;power.setAttribute("aria-pressed",v);screen.classList.toggle("off",!v);screen.classList.toggle("on",v);if(!v){stopTimers();scr.innerHTML="";setOsd("");lcd.textContent="--:--";return}staticBurst(350,()=>{if(cur)menu();else idle()})}
-function load(id){const d=DISCS.find(x=>x.id===id);if(!d)return;document.querySelectorAll(".case").forEach(c=>c.classList.toggle("out",c.dataset.d===id));
- if(!on){on=true;power.setAttribute("aria-pressed",true);screen.classList.remove("off");screen.classList.add("on")}
- stopTimers();cur=d;chap=-1;lcd.textContent="LOADING";disc.className="disc load";
- setTimeout(()=>{disc.className="disc in"},420);
- staticBurst(650,()=>{lcd.textContent=`DISC ${d.no}`;menu()})}
-function menu(){if(!cur)return idle();stopTimers();chap=-1;const d=cur;setOsd("MENU");lcd.textContent=`DISC ${d.no}  MENU`;
- if(d.contact)return contact();
- scr.className="scr menu";scr.innerHTML=`<div class="tag">DISC ${d.no} · ${esc(d.sub)}</div><h2 class="big">${esc(d.title)}</h2><ol>${d.ch.map((c,i)=>`<li><button data-ch="${i}"${i===0?' class="sel"':""}><span>CH ${String(i+1).padStart(2,"0")}</span>${esc(c.title)}</button></li>`).join("")}<li><button data-ch="0"><span>▶</span>Play all</button></li></ol>`;
- scr.querySelector("[data-ch]").focus({preventScroll:true})}
-function play(i){if(!cur)return;const d=cur;if(d.contact)return contact();if(i<0)return menu();if(i>=d.ch.length){return nextDisc()}
- stopTimers();chap=i;const c=d.ch[i];const tc=()=>{};setOsd(`▶ CH ${String(i+1).padStart(2,"0")}`);
- scr.className="scr scene";scr.innerHTML=`<div class="when">${esc(c.when)}</div><h3>${esc(c.title)}</h3><div class="role">${esc(c.role)}</div><ul>${(c.pts||[]).map(p=>`<li>${esc(p)}</li>`).join("")}</ul><div class="go">${c.link?`<a href="${esc(c.link)}" target="_blank" rel="noopener">Open the project ↗</a>`:""}<button class="ghost" data-act="menu">☰ Menu</button>${i<d.ch.length-1?`<button class="ghost" data-act="next">Next chapter ⏭</button>`:`<button class="ghost" data-act="next">Next disc ⏭</button>`}</div><div class="bar"><i id="pb"></i></div>`;
- const lis=[...scr.querySelectorAll("li")];let k=0,sec=0;const total=6+lis.length*4;
- const show=()=>{if(k<lis.length)lis[k++].classList.add("show")};show();
- if(reduce)lis.forEach(l=>l.classList.add("show"));
- timer=setInterval(()=>{sec++;if(sec%2===0)show();const m=Math.floor(sec/60),s=sec%60;lcd.textContent=`CH${String(i+1).padStart(2,"0")} ${String(m).padStart(1,"0")}:${String(s).padStart(2,"0")}`;const pb=$("pb");if(pb)pb.style.width=Math.min(100,sec/total*100)+"%";if(sec>=total){clearInterval(timer);timer=null}},1000);
- lcd.textContent=`CH${String(i+1).padStart(2,"0")} 0:00`}
-function contact(){stopTimers();setOsd("BONUS");lcd.textContent="DISC 06  BONUS";scr.className="scr scene contact";
- scr.innerHTML=`<div class="when">Bonus feature</div><h3>Let's build something.</h3><div class="row"><img class="pic" src="me-avatar.jpg" alt="Shreya"><div><div class="role">From a coal town in Jharkhand to building HR and proptech products in Bengaluru. If you're building something people use every day, I'd love to talk.</div><div class="links"><a href="mailto:15shreya00@gmail.com">Email</a><a href="https://linkedin.com/in/shreya-jha15" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.instagram.com/milestogomiles/" target="_blank" rel="noopener">Instagram</a></div></div></div><div class="go"><button class="ghost" data-act="eject">⏏ Pick another disc</button></div>`}
-function nextDisc(){const i=DISCS.indexOf(cur);load(DISCS[(i+1)%DISCS.length].id)}
-function eject(){if(!cur)return;lcd.textContent="OPEN";disc.className="disc load";setTimeout(()=>{disc.className="disc"},350);document.querySelectorAll(".case").forEach(c=>c.classList.remove("out"));staticBurst(300,idle)}
-const next=()=>{if(!on)return setPower(true);if(!cur)return;if(cur.contact)return nextDisc();play(chap+1)};
-const prev=()=>{if(!cur)return;if(chap<=0)return menu();play(chap-1)};
-
-document.addEventListener("click",e=>{const c=e.target.closest(".case");if(c){load(c.dataset.d);if(innerWidth<900)document.querySelector(".tv").scrollIntoView({behavior:reduce?"auto":"smooth",block:"center"});return}
+ if(reduce)b.style.transform="translate(30px,30px)";else step()}
+function load(id){const d=DISCS.find(x=>x.id===id);if(!d)return;shelfPulse(false);document.querySelectorAll(".case").forEach(c=>c.classList.toggle("out",c.dataset.d===id));
+ stopTimers();cur=d;chap=-1;ej.disabled=false;lcd.textContent="LOADING";disc.className="disc load";setTimeout(()=>{disc.className="disc in"},420);
+ staticBurst(650,()=>play(0))}
+const foot=(d,i)=>`<div class="foot"><div class="dots">${d.ch.map((_,k)=>`<button data-ch="${k}" class="${k===i?"on":k<i?"done":""}" aria-label="Chapter ${k+1}"></button>`).join("")}</div><span class="lbl">${d.ch.length>1?`<span class="lg">Chapter </span>${i+1} of ${d.ch.length}`:"Disc "+d.no}</span></div>`;
+function play(i){if(!cur)return;const d=cur;if(d.contact)return contact();if(i<0)i=0;if(i>=d.ch.length)return upNext();
+ stopTimers();chap=i;const c=d.ch[i];setOsd(`DISC ${d.no} ▶`);
+ scr.className="scr scene";scr.innerHTML=`<div class="when">${esc(c.when)}</div><h3>${esc(c.title)}</h3><div class="role">${esc(c.role)}</div><ul>${(c.pts||[]).map(p=>`<li>${esc(p)}</li>`).join("")}</ul>${c.link?`<div class="go"><a href="${esc(c.link)}" target="_blank" rel="noopener">Open the project ↗</a></div>`:""}<div class="bar"><i id="pb"></i></div>${foot(d,i)}<button class="nav l" data-nav="-1" aria-label="Previous"${i===0?" hidden":""}>‹</button><button class="nav r" data-nav="1" aria-label="Next">›</button>`;
+ const lis=[...scr.querySelectorAll("li")];const words=(c.pts||[]).join(" ").split(/\s+/).length;const total=Math.max(7,Math.round(4+words/3.2));let sec=0,k=0;
+ const show=()=>{if(k<lis.length)lis[k++].classList.add("show")};show();if(reduce)lis.forEach(l=>l.classList.add("show"));
+ lcd.textContent=`CH${String(i+1).padStart(2,"0")} 0:00`;
+ timer=setInterval(()=>{if(paused)return;sec++;if(sec%2===0)show();lcd.textContent=`CH${String(i+1).padStart(2,"0")} 0:${String(sec).padStart(2,"0")}`;const pb=$("pb");if(pb)pb.style.width=Math.min(100,sec/total*100)+"%";if(sec>=total){clearInterval(timer);timer=null;play(i+1)}},1000)}
+function upNext(){stopTimers();const n=DISCS[(DISCS.indexOf(cur)+1)%DISCS.length];setOsd("END");lcd.textContent=`DISC ${cur.no}  END`;let t=6;
+ scr.className="scr upnext";scr.innerHTML=`<div class="when">Up next</div><div class="mini" style="background:${n.bg};color:${n.fg}">${esc(n.title)}</div><div id="cd" style="font:22px VT323,monospace">Playing in ${t}…</div><div class="row2"><button data-act="nextdisc">▶ Play now</button><button class="ghost" data-act="replay">↺ Replay this disc</button><button class="ghost" data-act="eject">Pick another disc</button></div>`;
+ count=setInterval(()=>{if(paused)return;t--;const e=$("cd");if(e)e.textContent=`Playing in ${t}…`;if(t<=0){clearInterval(count);load(n.id)}},1000)}
+function contact(){stopTimers();setOsd("DISC 07 ▶");lcd.textContent="DISC 07  BONUS";scr.className="scr scene contact";
+ scr.innerHTML=`<div class="when">Bonus feature</div><h3>Let's build something.</h3><div class="row"><img class="pic" src="me-avatar.jpg" alt="Shreya"><div><div class="role">From a coal town in Jharkhand to building 0 to 1 and AI products in Bengaluru. If you're building something people use every day, I'd love to talk.</div><div class="links"><a href="mailto:15shreya00@gmail.com">Email</a><a href="https://linkedin.com/in/shreya-jha15" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.instagram.com/milestogomiles/" target="_blank" rel="noopener">Instagram</a></div></div></div><div class="go" style="margin-top:auto"><button class="ghost" data-act="first">↺ Watch from disc 01</button></div>`}
+function eject(){if(!cur)return;stopTimers();lcd.textContent="OPEN";disc.className="disc load";setTimeout(()=>{disc.className="disc"},350);document.querySelectorAll(".case").forEach(c=>c.classList.remove("out"));staticBurst(300,idle)}
+const next=()=>{if(!cur)return load(DISCS[0].id);if(cur.contact)return;play(chap+1)};
+const prev=()=>{if(!cur||cur.contact)return;if(chap<=0)return;play(chap-1)};
+document.addEventListener("click",e=>{const c=e.target.closest(".case");if(c){load(c.dataset.d);if(innerWidth<900)document.querySelector(".tv").scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"});return}
+ const n=e.target.closest("[data-nav]");if(n){+n.dataset.nav>0?next():prev();return}
  const ch=e.target.closest("[data-ch]");if(ch){play(+ch.dataset.ch);return}
- const a=e.target.closest("[data-act]");if(a){({menu,next,eject})[a.dataset.act]();return}});
-power.onclick=()=>setPower(!on);$("bNext").onclick=next;$("bPrev").onclick=prev;$("bMenu").onclick=()=>{if(on&&cur)menu()};$("bEject").onclick=eject;$("chUp").onclick=next;$("chDn").onclick=prev;
-document.addEventListener("keydown",e=>{if(e.key==="ArrowRight")next();else if(e.key==="ArrowLeft")prev();else if(e.key==="Escape")menu();else if(e.key==="ArrowDown"||e.key==="ArrowUp"){const bs=[...scr.querySelectorAll(".menu [data-ch]")];if(!bs.length)return;e.preventDefault();let i=bs.indexOf(document.activeElement);i=e.key==="ArrowDown"?Math.min(bs.length-1,i+1):Math.max(0,i-1);bs.forEach(b=>b.classList.remove("sel"));bs[i].classList.add("sel");bs[i].focus()}});
-setPower(true);
+ const a=e.target.closest("[data-act]");if(a){const k=a.dataset.act;if(k==="eject")eject();else if(k==="nextdisc")load(DISCS[(DISCS.indexOf(cur)+1)%DISCS.length].id);else if(k==="replay")load(cur.id);else if(k==="first")load(DISCS[0].id)}});
+ej.onclick=eject;
+screen.addEventListener("mouseenter",()=>{paused=true});screen.addEventListener("mouseleave",()=>{paused=false});
+document.addEventListener("keydown",e=>{if(e.key==="ArrowRight")next();else if(e.key==="ArrowLeft")prev();else if(e.key==="Escape")eject()});
+screen.classList.remove("off");screen.classList.add("on");idle();
 }
 </script>
 </body>

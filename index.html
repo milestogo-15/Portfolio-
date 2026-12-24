@@ -192,6 +192,25 @@ nav .cta:hover{background:var(--ink);opacity:.85}
 #projects{background:#111;color:#fff}
 #projects .lede{color:inherit;opacity:.75}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.pf{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 22px}
+.pf button{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid #fff;background:transparent;color:#fff;font:700 15px Archivo,system-ui,sans-serif;cursor:pointer}
+.pf button span{opacity:.6;margin-left:4px}
+.pf button[aria-pressed=true]{background:var(--y);color:var(--yi);border-color:var(--y)}
+.pf button[aria-pressed=true] span{opacity:.8}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:22px}
+.pc2{border:2px solid #fff;border-radius:12px;overflow:hidden;display:flex;flex-direction:column;background:#1b1b1b;min-width:0}
+.pc2[hidden]{display:none}
+.pc2 .shot{display:block;aspect-ratio:16/10;overflow:hidden;border-bottom:2px solid #fff;background:#fff}
+.pc2 .shot img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:transform .3s}
+.pc2 .shot:hover img{transform:scale(1.04)}
+.pc2 .in{padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
+.pc2 h3{font-size:20px;line-height:1.15;margin:4px 0 6px}
+.pc2 p{margin:0;opacity:.88;font-size:15px;line-height:1.5}
+.pc2 p.k{opacity:1;color:var(--y);font-weight:700;font-size:13px;margin-top:8px}
+.pc2 .tags{display:flex;flex-wrap:wrap;gap:6px}
+.pc2 .tags span{font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:#2c2c2c;border:1px solid #555}
+.pc2 .go{margin-top:auto;align-self:flex-start;background:var(--y);color:var(--yi);font-weight:700;text-decoration:none;padding:10px 14px;border-radius:6px;min-height:44px;display:inline-flex;align-items:center}
+.pc2 .in>p:last-of-type{margin-bottom:14px}
 .pc{border:2px solid #fff;border-radius:12px;overflow:hidden;display:flex;flex-direction:column;background:#1b1b1b}
 .pc .art{height:190px;border-bottom:2px solid #fff}
 .pc .art svg{width:100%;height:100%;display:block}
@@ -205,8 +224,9 @@ nav .cta:hover{background:var(--ink);opacity:.85}
 </style>
 <section class="sec" id="projects"><div class="wrap">
 <h2>Things I<br><span class="hl">built myself.</span></h2>
-<p class="lede">Working prototypes I made to test product ideas, from voice AI to a strategy-game map of India.</p>
-<div class="grid" id="pgrid"></div>
+<p class="lede">Nine prototypes, product specs and pitches I built on my own, each starting from a real problem.</p>
+<div class="pf" id="pf" role="group" aria-label="Filter projects"></div>
+<div class="pgrid" id="pgrid"></div>
 </div></section>
 
 <style>
@@ -526,7 +546,20 @@ function grabCoin(i){if(gotCoins.has(i))return;gotCoins.add(i);drawCoins();rende
 const chips=document.getElementById("chips");chips.querySelector("span").insertAdjacentHTML("afterend",STOPS.filter(s=>PINL[s.id]).map(s=>`<button data-go="${s.id}">${esc(PINL[s.id])}</button>`).join(""));
 const thumb=(s,bg)=>{const p=P(s.at[0],s.at[1],0),top=s.at[2]+40;return `<svg viewBox="${(p[0]-120).toFixed(0)} ${(p[1]-top).toFixed(0)} 240 ${(top+50).toFixed(0)}" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect x="${p[0]-400}" y="${p[1]-600}" width="800" height="900" fill="${bg}"/><ellipse cx="${p[0]+8}" cy="${p[1]+8}" rx="100" ry="40" fill="rgba(0,0,0,.08)"/>${thumbs[s.id]||""}</svg>`};
 document.getElementById("tl").innerHTML=STOPS.filter(s=>!s.link).slice().reverse().map(s=>`<div class="row"><div class="th">${thumb(s,s.tc)}</div><div class="w">${esc(s.when)}<small>${esc(s.place)}</small></div><div><h3>${esc(s.title)}</h3><p class="r">${esc(s.role)}</p><ul>${s.pts.map(p=>`<li>${esc(p)}</li>`).join("")}</ul><button data-go="${s.id}">See it on the map ↑</button></div></div>`).join("");
-document.getElementById("pgrid").innerHTML=STOPS.filter(s=>s.link).map(s=>`<div class="pc"><a class="art shot" href="${esc(s.link)}" target="_blank" rel="noopener" aria-label="Open ${esc(s.title)}"><img src="shots/${s.id}.jpg" alt="Screenshot of ${esc(s.title)}" loading="lazy" width="800" height="500"></a><div class="in"><h3>${esc(s.title)}</h3><p>${esc(s.pts.join(" "))}</p><a href="${esc(s.link)}" target="_blank" rel="noopener">Click here</a></div></div>`).join("");
+const PROJECTS=[
+{id:"anna",t:"AI Anna · Daily Kannada",k:["AI","Live"],c:"ai",prob:"People who move to Bengaluru want to speak everyday Kannada, but most apps teach the script, not real conversations.",built:"A 14-chapter spoken Kannada course where the AI tutor Anna holds spoken conversations that learners answer from English prompts, with streaks and XP.",link:"https://learning-with-ai-anna.vercel.app/"},
+{id:"rjmira",t:"RJ Mira, an AI host for FRND",k:["AI","Voice","Pitch"],c:"ai",prob:"On a voice-only app, first conversations die in silent rooms, and human RJs can't host every room at 11pm.",built:"An AI radio jockey on Sarvam's speech and chat APIs that hosts icebreaker games in Hinglish and keeps the room warm.",link:"https://voice-dost-games.lovable.app/"},
+{id:"medisnippets",t:"MediSnippets for Wispr Flow",k:["AI","Voice","Product spec"],c:"ai",prob:"Resident doctors write 40 to 60 notes a day in rigid formats, typing the same structure every time.",built:"A product spec and live demo that turns Wispr Flow snippets into voice-fillable clinical templates, spread through the professors who teach them.",link:"https://wispr-form-maker.lovable.app/"},
+{id:"credits",t:"Credit usage dashboard",k:["AI tools","Concept"],c:"ai",prob:"AI builder tools hide credit spend behind menus, so users can't see what each prompt costs until the credits run out.",built:"A usage dashboard concept with per-prompt cost, a burn-rate forecast and a pre-flight estimate before you send a prompt.",link:"https://credit-spark-visuals.lovable.app/"},
+{id:"dezerv",t:"Dezerv goal-based wealth planner",k:["Fintech","Case study"],c:"fin",prob:"Dezerv's tracker users see what's wrong with their portfolio, but nothing tells them what to do next, so trackers rarely become investors.",built:"A goal-based planner on real PMSBazaar data and Dezerv's live strategies, with a glide path, a working prototype and a 6-month GTM plan.",link:"https://dezerv-goal-guide.lovable.app/"},
+{id:"zfh",t:"Goal-Based Investing Planner",k:["Fintech","Live"],c:"fin",prob:"First-time investors know their goals, but not which funds will get them there.",built:"Add your goals and it allocates across Zerodha Fund House funds, with inflation-adjusted projections. An independent project, not affiliated with Zerodha Fund House.",link:"https://zerodha-goal-planner.lovable.app/"},
+{id:"payflow",t:"Mutual fund payment flow",k:["Fintech","Explainer"],c:"fin",prob:"Investors tap Invest with no idea how their money becomes units, or what an RTA like CAMS or KFintech does.",built:"An interactive explainer that follows a payment from the app through the gateway, UPI, BSE StarMF and the RTA to unit allotment.",link:"https://pay-settle.lovable.app/"},
+{id:"hex",t:"indiaciv: India as a strategy game",k:["Data","Live"],c:"data",prob:"India's economy is hard to picture from tables of district data.",built:"Every district on a hex map built from public data, with yields like a strategy game: population, food, production, science, culture and GDP as gold.",link:"https://indiaciv-six.vercel.app/"},
+{id:"abstractions",t:"Abstractions: From Transistors to Transformers",k:["Data","Live"],c:"data",prob:"Computing history is usually told as a list of dates, not the people and places behind it.",built:"An atlas of computing from 1400 to 2025, with a globe, a timeline, historical trails and a trivia quiz.",link:"https://transistor-to-transformer.vercel.app/"}];
+const PF=[["all","All"],["ai","AI"],["fin","Fintech"],["data","Data and history"]];
+document.getElementById("pf").innerHTML=PF.map(([k,l],i)=>`<button data-pf="${k}" aria-pressed="${i===0}">${l} <span>${k==="all"?PROJECTS.length:PROJECTS.filter(p=>p.c===k).length}</span></button>`).join("");
+document.getElementById("pgrid").innerHTML=PROJECTS.map(p=>`<article class="pc2" data-c="${p.c}"><a class="shot" href="${esc(p.link)}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="shots/${p.id}.jpg" alt="" loading="lazy" width="800" height="500"></a><div class="in"><div class="tags">${p.k.map(t=>`<span>${esc(t)}</span>`).join("")}</div><h3>${esc(p.t)}</h3><p class="k">The problem</p><p>${esc(p.prob)}</p><p class="k">What I built</p><p>${esc(p.built)}</p><a class="go" href="${esc(p.link)}" target="_blank" rel="noopener">Open the project ↗</a></div></article>`).join("");
+document.getElementById("pf").addEventListener("click",e=>{const b=e.target.closest("[data-pf]");if(!b)return;const k=b.dataset.pf;document.querySelectorAll("#pf button").forEach(x=>x.setAttribute("aria-pressed",x===b));document.querySelectorAll("#pgrid .pc2").forEach(c=>c.hidden=!(k==="all"||c.dataset.c===k))});
 
 document.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(!g)return;if(!stage.contains(g))document.getElementById("top").scrollIntoView();open(g.dataset.go)});
 document.getElementById("start").onclick=()=>open("denobili");

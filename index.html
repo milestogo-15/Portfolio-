@@ -56,6 +56,7 @@ nav .cta:hover{background:var(--ink);opacity:.85}
 @keyframes smk{0%{transform:translate(0,0) scale(.6);opacity:.75}100%{transform:translate(26px,-70px) scale(2.4);opacity:0}}
 .fire{animation:fire .5s ease-in-out infinite alternate}
 .tw{animation:tw 1.3s ease-in-out infinite alternate}
+@media(max-width:760px),(pointer:coarse){.tw{animation:none}.bulb{animation:none}}
 @keyframes tw{from{opacity:.25}to{opacity:1}}
 .stage:not(.night) .nl{display:none}
 .stage.night .halo{opacity:.65}
@@ -125,7 +126,8 @@ nav .cta:hover{background:var(--ink);opacity:.85}
 .toast .btns{justify-content:center}
 @media(max-width:760px){
 .intro{right:16px;max-width:none;padding:14px}.intro p{display:none}
-.score{top:auto;bottom:124px;font-size:13px}
+.score{top:12px;bottom:auto;font-size:13px}
+.score .dots{display:none}
 .ride{top:auto;bottom:72px}
 .hint{top:auto;bottom:120px;right:auto;left:50%;transform:translateX(-50%);white-space:nowrap}
 .radio{display:none}
@@ -318,6 +320,7 @@ const seasonFor=d=>{const m=d.getMonth(),day=d.getDate();if(m===11||(m===0&&day<
 const SQ=new URLSearchParams(location.search).get("season");
 const SKEY=SEASONS[SQ]?SQ:seasonFor(new Date()),SEASON=SEASONS[SKEY];
 let fxSeed=7;const rnd2=()=>(fxSeed=(fxSeed*48271)%2147483647)/2147483647;
+const LITE=matchMedia("(max-width:760px),(pointer:coarse)").matches;
 const LITK=SEASON.lit||1,NIGHTL=l=>Math.max(l,.62);
 const NLIGHTS=["#ffe7a8","#ffd27a","#fff3cf"];
 const TW=28,TH=14,N=44;
@@ -341,9 +344,9 @@ if(o.tank){const p=P(x+w*.72,y+d*.28,t);s+=`<rect x="${p[0]-6}" y="${p[1]-11}" w
 if(o.ac){for(let k=0;k<o.ac;k++){const u=x+.35+k*.55,v=y+d-.6;if(u+.35<x+w)s+=box({x:u,y:v,w:.35,d:.3,h:5,z0:t,c:"#d9dde2",rim:false})}}
 if(o.pad){const p=P(x+w/2,y+d/2,t);s+=`<ellipse cx="${p[0]}" cy="${p[1]}" rx="${w*16}" ry="${w*8}" fill="none" stroke="#fff" stroke-width="2.5"/>`}
 if(o.sign){const p=P(x+w/2,y+d/2,t),sw=o.sign.t.length*8.6+18;s+=`<g class="sg"><line x1="${p[0]-sw/3}" y1="${p[1]}" x2="${p[0]-sw/3}" y2="${p[1]-14}" stroke="#333" stroke-width="2"/><line x1="${p[0]+sw/3}" y1="${p[1]}" x2="${p[0]+sw/3}" y2="${p[1]-14}" stroke="#333" stroke-width="2"/><rect x="${p[0]-sw/2}" y="${p[1]-36}" width="${sw}" height="22" rx="3" fill="${o.sign.bg}" stroke="#111" stroke-width="1.5"/><text x="${p[0]}" y="${p[1]-20}" font-family="Archivo Black,sans-serif" font-size="12" fill="${o.sign.fg||"#fff"}" text-anchor="middle">${o.sign.t}</text></g>`}}
-if((o.win||o.roof||o.door)&&h>9){const L=SEASON.lights||NLIGHTS,NO=SEASON.lights?"":"nl ",z=o.roof?t:t-1.5,edge=[[x,y+d],[x+w,y+d],[x+w,y]];let k=Math.floor((x*7+y*3)*10);
-for(let e=0;e<2;e++){const[a1,b1]=[edge[e],edge[e+1]],len=Math.hypot(b1[0]-a1[0],b1[1]-a1[1]),n=Math.max(2,Math.round(len/.32));for(let q=0;q<=n;q++){const f=q/n,pp=P(a1[0]+(b1[0]-a1[0])*f,a1[1]+(b1[1]-a1[1])*f,z+(q%2?-1.6:0)),col=L[(k++)%L.length];s+=`<circle cx="${pp[0].toFixed(1)}" cy="${pp[1].toFixed(1)}" r="4.2" fill="${col}" class="${NO}halo" opacity=".28"/><circle class="${NO}${k%3?"":"tw"}" cx="${pp[0].toFixed(1)}" cy="${pp[1].toFixed(1)}" r="1.9" fill="${col}"/>`}}
-if(h>60){for(const [cx,cy] of [[x,y+d],[x+w,y+d],[x+w,y]]){for(let zz=t-8;zz>z0+8;zz-=9){const pp=P(cx,cy,zz),col=L[(k++)%L.length];s+=`<circle class="${NO}" cx="${pp[0].toFixed(1)}" cy="${pp[1].toFixed(1)}" r="1.7" fill="${col}"/>`}}}}
+if((o.win||o.roof||o.door)&&h>(LITE?34:9)){const L=SEASON.lights||NLIGHTS,NO=SEASON.lights?"":"nl ",z=o.roof?t:t-1.5,edge=[[x,y+d],[x+w,y+d],[x+w,y]];let k=Math.floor((x*7+y*3)*10);
+for(let e=0;e<2;e++){const[a1,b1]=[edge[e],edge[e+1]],len=Math.hypot(b1[0]-a1[0],b1[1]-a1[1]),n=Math.max(2,Math.round(len/(LITE?.75:.32)));for(let q=0;q<=n;q++){const f=q/n,pp=P(a1[0]+(b1[0]-a1[0])*f,a1[1]+(b1[1]-a1[1])*f,z+(q%2?-1.6:0)),col=L[(k++)%L.length];s+=`${LITE?"":`<circle cx="${pp[0].toFixed(1)}" cy="${pp[1].toFixed(1)}" r="4.2" fill="${col}" class="${NO}halo" opacity=".28"/>`}<circle class="${NO}${k%3||LITE?"":"tw"}" cx="${pp[0].toFixed(1)}" cy="${pp[1].toFixed(1)}" r="1.9" fill="${col}"/>`}}
+if(h>60&&!LITE){for(const [cx,cy] of [[x,y+d],[x+w,y+d],[x+w,y]]){for(let zz=t-8;zz>z0+8;zz-=9){const pp=P(cx,cy,zz),col=L[(k++)%L.length];s+=`<circle class="${NO}" cx="${pp[0].toFixed(1)}" cy="${pp[1].toFixed(1)}" r="1.7" fill="${col}"/>`}}}}
 return s}
 
 const items=[];const add=(key,svg,stop)=>items.push({key,svg,stop});
@@ -519,13 +522,13 @@ function say(t){radio.textContent=t;radioBox.classList.remove("flash");void radi
 function focusOn(X,Y,s){const w=stage.clientWidth,h=stage.clientHeight,mob=w<760;const cx=mob?w/2:(w-400)/2,cy=mob?h*.28:h*.52;G={s,x:cx-X*s,y:cy-Y*s}}
 let fr=0,deep=false,toldDeep=false;
 const bubEls=[...document.querySelectorAll(".bub")],REGP={dh:P(19,5,0),dl:P(6,20,0),blr:P(27,25,0)};
-function filterBubbles(){const w=stage.clientWidth,h=stage.clientHeight,mob=w<760,cy0=0;let cx=((panel.classList.contains("open")&&!mob?(w-400)/2:w/2)-V.x)/V.s,cy=((mob&&panel.classList.contains("open")?h*.28:h/2)-V.y)/V.s;let best="blr",bd=1e9;for(const k in REGP){const d=Math.hypot(REGP[k][0]-cx,REGP[k][1]-(cy+120));if(d<bd){bd=d;best=k}}if(active&&BY[active]){const st=BY[active];best={denobili:"dh",rajkamal:"dh",delhi:"dl"}[active]||"blr";const g=P(st.at[0],st.at[1],0);cx=g[0];cy=g[1]-60}const rad=Math.max(380,Math.min(w,h)*.55/V.s);const only=active?new Set():null;bubEls.forEach(el=>{const show=only?only.has(el.dataset.stop):el.dataset.reg===best&&Math.hypot(+el.dataset.x-cx,+el.dataset.y-cy)<rad;el.style.display=show?"":"none"})}
+function filterBubbles(){const w=stage.clientWidth,h=stage.clientHeight,mob=w<760,cy0=0;let cx=((panel.classList.contains("open")&&!mob?(w-400)/2:w/2)-V.x)/V.s,cy=((mob&&panel.classList.contains("open")?h*.28:h/2)-V.y)/V.s;let best="blr",bd=1e9;for(const k in REGP){const d=Math.hypot(REGP[k][0]-cx,REGP[k][1]-(cy+120));if(d<bd){bd=d;best=k}}if(active&&BY[active]){const st=BY[active];best={denobili:"dh",rajkamal:"dh",delhi:"dl"}[active]||"blr";const g=P(st.at[0],st.at[1],0);cx=g[0];cy=g[1]-60}const rad=Math.max(380,Math.min(w,h)*.55/V.s);const only=active?new Set():null;const cand=only?[]:bubEls.map(el=>[el,Math.hypot(+el.dataset.x-cx,+el.dataset.y-cy)]).filter(([el,d])=>el.dataset.reg===best&&d<rad).sort((a,b)=>a[1]-b[1]).slice(0,mob?3:99).map(x=>x[0]);const keep=new Set(cand);bubEls.forEach(el=>{el.style.display=keep.has(el)?"":"none"})}
 let riding=false,lastReg="";const rideReg=q=>q.y<12&&q.x<30.6?"dh":q.x<12&&q.y<26.8?"dl":q.y>26&&q.x>19&&q.x<31?"pj":"blr";
 const RIDE={pj:"Next stop, Projects Junction! On your right: AI Anna's Kannada school, the ABSTRACTIONS building, the indiaciv war room and the planner tower. Tap the yellow board to see them all.",dh:"Now passing Sijua and Dhansar in Dhanbad: collieries, coal wagons, the Jharia fires, and the two schools where Shreya scored 92.3% and 96%.",dl:"Rolling into Ashok Vihar, North Delhi. That red-brick campus is Satyawati College, University of Delhi: three years of economics.",blr:"Welcome to Bengaluru! Khatabook, ANACITY in HSR Layout, Paybooks near Church Street and UB City, and the builder's district with all the projects."};
 function tick(){const z=V.s>.8;if(z!==deep){deep=z;stage.classList.toggle("far",!z);if(z)filterBubbles();detailG.style.opacity=z?1:0;detailG.style.pointerEvents=z?"auto":"none";peopleG.style.display=z?"":"none";cloudG.style.opacity=z?0:1;hint.classList.toggle("gone",z);pinsG.style.opacity=z?0:1;pinsG.style.pointerEvents=z?"none":"auto";if(z&&!toldDeep&&!riding&&!active){toldDeep=true;say("Zoomed in! Look closer: fact bubbles on every building, people out for a walk, and 6 gold ₹ coins hidden around the island. Tap a coin to collect it.")}}
 if(riding){const q=at(ts),p=P(q.x,q.y,24),w=stage.clientWidth,h=stage.clientHeight,s2=w<760?1:1.25;G={s:s2,x:w/2-p[0]*s2,y:h*.55-p[1]*s2};const r=rideReg(q);if(r!==lastReg){lastReg=r;say(RIDE[r])}}
 if(deep&&fr%12===0)filterBubbles();if(G){const k=.14;V.s+=(G.s-V.s)*k;V.x+=(G.x-V.x)*k;V.y+=(G.y-V.y)*k;if(Math.abs(G.s-V.s)<.001&&Math.abs(G.x-V.x)<.5&&Math.abs(G.y-V.y)<.5){V={...G};G=null}apply()}
-if(motion){fr++;ts+=.045;drawTrain();ms+=.006;drawMetro();if(fr%2===0){VEH.forEach(o=>{o.p=(o.p+o.v*2)%o.len});drawCars()}if(deep&&fr%2===0){PEOPLE.forEach(p=>{p.t+=p.v*p.dir*2;if(p.t>1){p.t=1;p.dir=-1}if(p.t<0){p.t=0;p.dir=1}});drawPeople()}if(!deep&&fr%3===0){CL.forEach(c=>{c.x+=c.v*3;if(c.x>2800)c.x=-200});drawClouds()}}
+if(motion){fr++;const lf=LITE?2:1;ts+=.045;ms+=.006;if(fr%lf===0){drawTrain();drawMetro()}if(fr%(2*lf)===0){VEH.forEach(o=>{o.p=(o.p+o.v*2)%o.len});drawCars()}if(deep&&fr%2===0){PEOPLE.forEach(p=>{p.t+=p.v*p.dir*2;if(p.t>1){p.t=1;p.dir=-1}if(p.t<0){p.t=0;p.dir=1}});drawPeople()}if(!deep&&fr%3===0){CL.forEach(c=>{c.x+=c.v*3;if(c.x>2800)c.x=-200});drawClouds()}}
 requestAnimationFrame(tick)}
 
 const pBody=document.getElementById("pBody"),pFoot=document.getElementById("pFoot"),pWhen=document.getElementById("pWhen"),intro=document.getElementById("intro"),toast=document.getElementById("toast");
@@ -549,7 +552,8 @@ pBody.innerHTML=`<span class="tag">${pr.length} projects</span><h3>Projects Junc
 pFoot.innerHTML=`<button class="btn" data-go="${pr[0].id}">Start the project tour →</button>`;
 spot(pr.map(s=>s.id));panel.classList.add("open");stage.classList.add("panel-open");intro.style.opacity=0;intro.style.pointerEvents="none";say("Platform 1, Projects Junction! Every building on this side of the tracks is something Shreya built herself: a Kannada tutor, a computing-history atlas, India as a strategy game and a goal-based investing planner.");renderPins();const p=P(27.5,32,30);focusOn(p[0],p[1],stage.clientWidth<760?.8:.95)}
 function spot(ids){const sp=document.getElementById("spot");if(!ids){sp.style.display="none";return}const set=new Set(ids);document.getElementById("spotG").innerHTML=[...document.querySelectorAll("#things .hot")].filter(g=>set.has(g.dataset.stop)).map(g=>`<use href="#${g.id}"/>`).join("");sp.style.display=""}
-function close(){spot(null);panel.classList.remove("open");stage.classList.remove("panel-open");active=null;intro.style.opacity="";intro.style.pointerEvents="";renderPins()}
+function close(){spot(null);panel.classList.remove("open");stage.classList.remove("panel-open");active=null;if(!(mobView()&&visited.size)){intro.style.opacity="";intro.style.pointerEvents=""}renderPins()}
+function mobView(){return innerWidth<760}
 function grabCoin(i){if(gotCoins.has(i))return;gotCoins.add(i);drawCoins();renderScore();say(`₹ Coin ${gotCoins.size} of ${COINS.length}! ${COINS[i].f}`);if(gotCoins.size===COINS.length)setTimeout(()=>showToast("All 6 coins found!","You explored every corner of the island. That kind of curiosity is exactly what I bring to product work. Say hi?"),900)}
 
 const chips=document.getElementById("chips");chips.querySelector("span").insertAdjacentHTML("afterend",STOPS.filter(s=>STORY.has(s.id)).map(s=>`<button data-go="${s.id}">${esc(PINL[s.id])}</button>`).join(""));
@@ -609,8 +613,8 @@ new MutationObserver(()=>{if(!userPick)setNight(themeDark())}).observe(document.
 const NQ=new URLSearchParams(location.search).get("night");setNight(NQ?NQ==="1":themeDark())}
 if(SEASON.radio)radio.textContent=SEASON.radio;
 {const sb=document.getElementById("season");sb.textContent=SEASON.emoji;sb.title="Season: "+SEASON.name;sb.setAttribute("aria-label","Season: "+SEASON.name+". Switch season");sb.onclick=()=>{const n=SKEYS[(SKEYS.indexOf(SKEY)+1)%SKEYS.length],u=new URL(location.href);u.searchParams.set("season",n);u.searchParams.set("night",stage.classList.contains("night")?"1":"0");location.href=u.toString()}}
-(()=>{const kind=SEASON.fx,cv=document.getElementById("fx");if(!kind)return;const cx=cv.getContext("2d"),reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;let W=0,H=0,dpr=1;const fit=()=>{dpr=Math.min(2,devicePixelRatio||1);W=stage.clientWidth;H=stage.clientHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)};fit();addEventListener("resize",fit);
-const n={snow:140,rain:180,petals:46,sparks:70}[kind],P2=[];const mk=(y)=>({x:Math.random()*W,y:y??Math.random()*H,r:kind==="snow"?1+Math.random()*2.6:kind==="petals"?3+Math.random()*3:1+Math.random()*1.6,v:kind==="rain"?9+Math.random()*5:kind==="snow"?.4+Math.random()*.9:kind==="petals"?.6+Math.random()*.7:-.3-Math.random()*.6,ph:Math.random()*6.28,c:["#ff9fc4","#ffd1e1","#ffffff","#ffb3cf"][Math.floor(Math.random()*4)],h:["#ffd84d","#ff9a2e","#fff1b0","#ff5fa2"][Math.floor(Math.random()*4)]});for(let i=0;i<n;i++)P2.push(mk());
+(()=>{const kind=SEASON.fx,cv=document.getElementById("fx");if(!kind)return;const cx=cv.getContext("2d"),reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;let W=0,H=0,dpr=1;const fit=()=>{dpr=LITE?1:Math.min(2,devicePixelRatio||1);W=stage.clientWidth;H=stage.clientHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)};fit();addEventListener("resize",fit);
+const n=Math.round({snow:140,rain:180,petals:46,sparks:70}[kind]*(LITE?.4:1)),P2=[];const mk=(y)=>({x:Math.random()*W,y:y??Math.random()*H,r:kind==="snow"?1+Math.random()*2.6:kind==="petals"?3+Math.random()*3:1+Math.random()*1.6,v:kind==="rain"?9+Math.random()*5:kind==="snow"?.4+Math.random()*.9:kind==="petals"?.6+Math.random()*.7:-.3-Math.random()*.6,ph:Math.random()*6.28,c:["#ff9fc4","#ffd1e1","#ffffff","#ffb3cf"][Math.floor(Math.random()*4)],h:["#ffd84d","#ff9a2e","#fff1b0","#ff5fa2"][Math.floor(Math.random()*4)]});for(let i=0;i<n;i++)P2.push(mk());
 const draw=()=>{cx.clearRect(0,0,W,H);for(const p of P2){if(kind==="snow"){cx.fillStyle="rgba(255,255,255,.85)";cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.28);cx.fill()}else if(kind==="rain"){cx.strokeStyle="rgba(220,235,245,.55)";cx.lineWidth=1.2;cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(p.x-2,p.y+12);cx.stroke()}else if(kind==="petals"){cx.fillStyle=p.c;cx.beginPath();cx.ellipse(p.x,p.y,p.r,p.r*.55,p.ph,0,6.28);cx.fill()}else{cx.fillStyle=p.h;cx.globalAlpha=.5+.5*Math.sin(p.ph*3);cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.28);cx.fill();cx.globalAlpha=1}}};
 const step=()=>{if(!stage.classList.contains("still")){for(const p of P2){p.ph+=.02;p.y+=p.v;p.x+=kind==="rain"?-.35:Math.sin(p.ph)*(kind==="petals"?.9:.35);if(p.y>H+10&&p.v>0)Object.assign(p,mk(-10));if(p.y<-10&&p.v<0)Object.assign(p,mk(H+10))}draw()}requestAnimationFrame(step)};
 draw();if(!reduce)requestAnimationFrame(step)})();

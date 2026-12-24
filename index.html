@@ -95,6 +95,14 @@ nav .cta:hover{background:var(--ink);opacity:.85}
 .ride{position:absolute;right:16px;top:16px;box-shadow:3px 3px 0 #111}
 .ride[aria-pressed=true]{background:#111;color:#ffc20e;border-color:#111}
 .panel-open .ride{display:none}
+.stage .gl,.stage .sg{transition:opacity .35s}
+.stage.far .gl,.stage.far .sg{opacity:0}
+.hint{display:none!important}
+.intro{max-width:340px}
+.intro .skip{align-self:center;color:#111;font-weight:700;font-size:14px;text-decoration:underline;text-underline-offset:3px;padding:10px 6px}
+.radio{max-width:360px;font-size:13.5px}
+.radio span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.ctrls button{font-size:16px;padding:0 10px}
 .ctrls{position:absolute;right:16px;bottom:16px;display:flex;background:#fff;color:#111;border:2px solid #111;border-radius:8px;overflow:hidden}
 .ctrls button{border:0;border-left:1px solid #ccc;background:#fff;color:#111;min-width:44px;height:44px;padding:0 12px;font-weight:700;font-size:13px}
 .ctrls button:first-child{border-left:0}
@@ -117,7 +125,8 @@ nav .cta:hover{background:var(--ink);opacity:.85}
 .toast .btns{justify-content:center}
 @media(max-width:760px){
 .intro{right:16px;max-width:none;padding:14px}.intro p{display:none}
-.score{top:auto;bottom:72px;font-size:13px}
+.score{top:auto;bottom:124px;font-size:13px}
+.ride{top:auto;bottom:72px}
 .hint{top:auto;bottom:120px;right:auto;left:50%;transform:translateX(-50%);white-space:nowrap}
 .radio{display:none}
 .panel{top:auto;left:8px;right:8px;width:auto;bottom:8px;max-height:62%;transform:translateY(calc(100% + 20px))}
@@ -137,13 +146,13 @@ nav .cta:hover{background:var(--ink);opacity:.85}
 <canvas id="fx" aria-hidden="true"></canvas>
 <div class="intro" id="intro">
 <div class="me"><img src="me-avatar.jpg" alt="Shreya" width="64" height="64"><h1>Shreya</h1></div>
-<p>Product manager in Bengaluru. Ride the train from Dhanbad to Delhi to Bengaluru. Zoom in anywhere to find the stories, the people and 6 hidden coins.</p>
-<div class="btns"><button class="btn" id="start">Start the journey</button><button class="btn ghost" data-go="junction">🚉 Projects Junction</button><a class="btn ghost" href="#resume">Skip to resume</a></div>
+<p>Product manager in Bengaluru. I build 0 to 1 and AI products. Take the train through my story, from Dhanbad to Delhi to Bengaluru.</p>
+<div class="btns"><button class="btn" id="start">Start the journey</button><a class="skip" href="#resume">Skip to resume ↓</a></div>
 </div>
 <div class="score" id="score" aria-live="polite"><span class="dots" id="dots"></span><span id="scoreTxt">0 of 10 stops</span><span class="cn"><i></i><span id="coinTxt">0/6</span></span></div>
 <div class="hint" id="hint">Zoom in to discover more ＋</div>
 <div class="radio" id="radioBox" aria-live="polite"><b><i></i>98.3 Mira FM, your guide</b><span id="radio">Tune in: the train is leaving Dhanbad. Press Start the journey, or zoom in and go coin hunting.</span></div>
-<div class="ctrls"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="reset">Reset</button><button id="motion" aria-pressed="true">Motion on</button><button id="night" aria-pressed="false">🌙 Night</button><button id="season" title="Change season">Season</button></div>
+<div class="ctrls"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="reset" aria-label="Reset view" title="Reset view">⟲</button><button id="motion" aria-pressed="true" title="Motion">❚❚</button><button id="night" aria-pressed="false" title="Night">🌙</button><button id="season" title="Change season">Season</button></div>
 <button class="btn ride" id="ride" aria-pressed="false">🚂 Ride the train</button>
 <aside class="panel" id="panel" aria-live="polite">
 <div class="top"><span id="pWhen"></span><button class="x" id="pClose" aria-label="Close">×</button></div>
@@ -302,7 +311,7 @@ if(o.rim!==false&&h>20)s+=`<polyline points="${pts([P(x,y+d,t),P(x+w,y+d,t),P(x+
 if(o.tank){const p=P(x+w*.72,y+d*.28,t);s+=`<rect x="${p[0]-6}" y="${p[1]-11}" width="12" height="10" fill="#2a2a2a"/><ellipse cx="${p[0]}" cy="${p[1]-1}" rx="6" ry="3" fill="#2a2a2a"/><ellipse cx="${p[0]}" cy="${p[1]-11}" rx="6" ry="3" fill="#4a4a4a"/>`}
 if(o.ac){for(let k=0;k<o.ac;k++){const u=x+.35+k*.55,v=y+d-.6;if(u+.35<x+w)s+=box({x:u,y:v,w:.35,d:.3,h:5,z0:t,c:"#d9dde2",rim:false})}}
 if(o.pad){const p=P(x+w/2,y+d/2,t);s+=`<ellipse cx="${p[0]}" cy="${p[1]}" rx="${w*16}" ry="${w*8}" fill="none" stroke="#fff" stroke-width="2.5"/>`}
-if(o.sign){const p=P(x+w/2,y+d/2,t),sw=o.sign.t.length*8.6+18;s+=`<line x1="${p[0]-sw/3}" y1="${p[1]}" x2="${p[0]-sw/3}" y2="${p[1]-14}" stroke="#333" stroke-width="2"/><line x1="${p[0]+sw/3}" y1="${p[1]}" x2="${p[0]+sw/3}" y2="${p[1]-14}" stroke="#333" stroke-width="2"/><rect x="${p[0]-sw/2}" y="${p[1]-36}" width="${sw}" height="22" rx="3" fill="${o.sign.bg}" stroke="#111" stroke-width="1.5"/><text x="${p[0]}" y="${p[1]-20}" font-family="Archivo Black,sans-serif" font-size="12" fill="${o.sign.fg||"#fff"}" text-anchor="middle">${o.sign.t}</text>`}}
+if(o.sign){const p=P(x+w/2,y+d/2,t),sw=o.sign.t.length*8.6+18;s+=`<g class="sg"><line x1="${p[0]-sw/3}" y1="${p[1]}" x2="${p[0]-sw/3}" y2="${p[1]-14}" stroke="#333" stroke-width="2"/><line x1="${p[0]+sw/3}" y1="${p[1]}" x2="${p[0]+sw/3}" y2="${p[1]-14}" stroke="#333" stroke-width="2"/><rect x="${p[0]-sw/2}" y="${p[1]-36}" width="${sw}" height="22" rx="3" fill="${o.sign.bg}" stroke="#111" stroke-width="1.5"/><text x="${p[0]}" y="${p[1]-20}" font-family="Archivo Black,sans-serif" font-size="12" fill="${o.sign.fg||"#fff"}" text-anchor="middle">${o.sign.t}</text></g>`}}
 if((o.win||o.roof||o.door)&&h>9){const L=SEASON.lights||NLIGHTS,NO=SEASON.lights?"":"nl ",z=o.roof?t:t-1.5,edge=[[x,y+d],[x+w,y+d],[x+w,y]];let k=Math.floor((x*7+y*3)*10);
 for(let e=0;e<2;e++){const[a1,b1]=[edge[e],edge[e+1]],len=Math.hypot(b1[0]-a1[0],b1[1]-a1[1]),n=Math.max(2,Math.round(len/.32));for(let q=0;q<=n;q++){const f=q/n,pp=P(a1[0]+(b1[0]-a1[0])*f,a1[1]+(b1[1]-a1[1])*f,z+(q%2?-1.6:0)),col=L[(k++)%L.length];s+=`<circle cx="${pp[0].toFixed(1)}" cy="${pp[1].toFixed(1)}" r="4.2" fill="${col}" class="${NO}halo" opacity=".28"/><circle class="${NO}${k%3?"":"tw"}" cx="${pp[0].toFixed(1)}" cy="${pp[1].toFixed(1)}" r="1.9" fill="${col}"/>`}}
 if(h>60){for(const [cx,cy] of [[x,y+d],[x+w,y+d],[x+w,y]]){for(let zz=t-8;zz>z0+8;zz-=9){const pp=P(cx,cy,zz),col=L[(k++)%L.length];s+=`<circle class="${NO}" cx="${pp[0].toFixed(1)}" cy="${pp[1].toFixed(1)}" r="1.7" fill="${col}"/>`}}}}
@@ -334,7 +343,7 @@ const pl=(a,st)=>`<polyline points="${pts(a)}" fill="none" ${st}/>`;
 mark(10.8,10.8,41.2,12.2);mark(10.8,10.8,12.2,27.2);mark(10.8,25.8,41.2,27.2);mark(39.8,10.8,41.2,27.2);
 ground+=pl(rect(0),'stroke="#a39a8a" stroke-width="16" stroke-linejoin="round"')+pl(rect(0),'stroke="#6b4d36" stroke-width="10" stroke-dasharray="2 5"')+pl(rect(-.14),'stroke="#3a3a3a" stroke-width="1.6"')+pl(rect(.14),'stroke="#3a3a3a" stroke-width="1.6"');
 (()=>{const a=P(17,1.4),b=P(21.5,1.4);ground+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="#a39a8a" stroke-width="12"/><line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="#5b4636" stroke-width="7" stroke-dasharray="2 5"/>`;mark(16.5,1,22,2)})();
-const T=(x,y,txt,size,fill)=>{const p=P(x,y);return `<text x="${p[0]}" y="${p[1]}" font-family="Archivo Black,sans-serif" font-size="${size}" fill="${fill}" text-anchor="middle" letter-spacing="3">${txt}</text>`};
+const T=(x,y,txt,size,fill)=>{const p=P(x,y);return `<text ${size<30?'class="gl" ':""}x="${p[0]}" y="${p[1]}" font-family="Archivo Black,sans-serif" font-size="${size}" fill="${fill}" text-anchor="middle" letter-spacing="3">${txt}</text>`};
 ground+=T(26,10.1,"DHANBAD",44,"rgba(70,55,20,.3)")+T(14.2,1.6,"SIJUA",15,"rgba(70,55,20,.45)")+T(22.6,5.7,"DHANSAR",15,"rgba(70,55,20,.45)")+T(5.6,23.2,"ASHOK VIHAR",15,"rgba(120,80,25,.5)")+T(6.2,26.2,"DELHI",46,"rgba(120,80,25,.28)")+T(30,42.7,"BENGALURU",58,"rgba(30,80,20,.25)")+T(23.2,40.8,"PROJECTS JUNCTION",26,"rgba(30,80,20,.35)")+T(16.8,23.4,"HSR LAYOUT",24,"rgba(30,80,20,.35)")+T(14.8,19.7,"AGARA LAKE",11,"rgba(20,70,110,.6)")+T(35.6,25.45,"CHURCH STREET",17,"rgba(30,80,20,.35)");
 mark(13.4,22.2,20.5,24);mark(32,24.9,39.5,25.8);
 
@@ -429,11 +438,12 @@ add(x+y,`<line x1="${b[0]}" y1="${b[1]}" x2="${b[0]}" y2="${b[1]-10}" stroke="#6
 items.sort((a,b)=>a.key-b.key);
 const thumbs={};
 let html=`<g id="sea">${sea}</g><g id="ground">${ground}${shadows}</g><g id="cars"></g><g id="train"></g><g id="things">`;
-let cur=null,buf="";const flush=()=>{if(buf){html+=cur?`<g class="hot" data-stop="${cur}" style="cursor:pointer">${buf}</g>`:buf;if(cur)thumbs[cur]=(thumbs[cur]||"")+buf;buf=""}};
+let cur=null,buf="",HN=0;const flush=()=>{if(buf){html+=cur?`<g class="hot" id="h${HN++}" data-stop="${cur}" style="cursor:pointer">${buf}</g>`:buf;if(cur)thumbs[cur]=(thumbs[cur]||"")+buf;buf=""}};
 items.forEach(it=>{const s=it.stop||null;if(s!==cur){flush();cur=s}buf+=it.svg});flush();
-html+=`</g><g id="metro"></g><g id="people"></g><g id="detail" style="opacity:0;pointer-events:none"><g id="coins"></g><g id="bubbles"></g></g><g id="clouds" style="transition:opacity .4s"></g><g id="pins">`;
-const pinSvg=(s,on,done)=>{const w=s.chip.length*8.2+30;return `<line x1="0" y1="0" x2="0" y2="-14" stroke="#111" stroke-width="2"/><rect x="${-w/2}" y="-46" width="${w}" height="32" rx="6" fill="${on?"#ffc20e":"#fff"}" stroke="#111" stroke-width="2"/><circle cx="${-w/2+15}" cy="-30" r="6" fill="${done?"#2fa35a":"#ffc20e"}" stroke="#111" stroke-width="1.5"/>${done?`<path d="M${-w/2+12} ${-30} l2.5 2.5 l4 -5" fill="none" stroke="#fff" stroke-width="1.8"/>`:""}<text x="8" y="-25.5" font-family="Archivo,sans-serif" font-weight="700" font-size="14" fill="#111" text-anchor="middle">${esc(s.chip)}</text>`};
-STOPS.forEach(s=>{const p=P(s.at[0],s.at[1],s.at[2]);html+=`<g class="pin" data-stop="${s.id}" style="cursor:pointer" transform="translate(${p[0].toFixed(1)},${p[1].toFixed(1)})">${pinSvg(s,false,false)}</g>`});
+html+=`</g><g id="metro"></g><g id="people"></g><g id="spot" style="display:none"><rect x="-3000" y="-3000" width="9000" height="9000" fill="rgba(18,22,34,.5)"/><g id="spotG"></g></g><g id="detail" style="opacity:0;pointer-events:none"><g id="coins"></g><g id="bubbles"></g></g><g id="clouds" style="transition:opacity .4s"></g><g id="pins">`;
+const PINL={denobili:"Dhanbad · school",delhi:"Delhi · college",khatabook:"Khatabook · internship",anacity:"ANACITY · first job",paybooks:"Paybooks · now"},WORK=new Set(["khatabook","anacity","paybooks"]);
+const pinSvg=(s,on,done)=>{const L=PINL[s.id]||s.chip,wk=WORK.has(s.id),w=L.length*8.2+30;return `<line x1="0" y1="0" x2="0" y2="-14" stroke="#111" stroke-width="2"/><rect x="${-w/2}" y="-46" width="${w}" height="32" rx="6" fill="${on?"#ffc20e":wk?"#111":"#fff"}" stroke="#111" stroke-width="2"/><circle cx="${-w/2+15}" cy="-30" r="6" fill="${done?"#2fa35a":"#ffc20e"}" stroke="#111" stroke-width="1.5"/>${done?`<path d="M${-w/2+12} ${-30} l2.5 2.5 l4 -5" fill="none" stroke="#fff" stroke-width="1.8"/>`:""}<text x="8" y="-25.5" font-family="Archivo,sans-serif" font-weight="700" font-size="14" fill="${wk&&!on?"#fff":"#111"}" text-anchor="middle">${esc(L)}</text>`};
+STOPS.filter(s=>PINL[s.id]).forEach(s=>{const p=P(s.at[0],s.at[1],s.at[2]);html+=`<g class="pin${WORK.has(s.id)?" wk":""}" data-stop="${s.id}" style="cursor:pointer" transform="translate(${p[0].toFixed(1)},${p[1].toFixed(1)})">${pinSvg(s,false,false)}</g>`});
 {const p=P(24.9,27.55,58);html+=`<g class="jpin" data-stop="junction" style="cursor:pointer" transform="translate(${p[0].toFixed(1)},${p[1].toFixed(1)})"><line x1="0" y1="0" x2="0" y2="-14" stroke="#111" stroke-width="2"/><rect x="-92" y="-50" width="184" height="36" rx="6" fill="#ffc20e" stroke="#111" stroke-width="2.5"/><text x="0" y="-26.5" font-family="Archivo Black,sans-serif" font-size="15" fill="#111" text-anchor="middle">🚉 Projects Junction</text></g>`}
 html+="</g>";
 {const M=SEASON.map||{};const ks=Object.keys(M);if(ks.length){const re=new RegExp(ks.map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("|"),"g");html=html.replace(re,m=>M[m]);for(const k in thumbs)thumbs[k]=thumbs[k].replace(re,m=>M[m])}}
@@ -466,7 +476,7 @@ const drawClouds=()=>{cloudG.innerHTML=CL.map(cloud).join("")};
 const drawMetro=()=>{const t=(Math.sin(ms)+1)/2,y=13.2+t*8.6;metroG.innerHTML=[0,1,2].map(k=>box({x:38.28,y:y+k*1.05,w:.64,d:1,h:10,z0:34,c:"#8e44ad",top:"#e9e4f2",rim:false})).join("")};
 drawTrain();drawCars();drawClouds();drawMetro();
 
-const stage=document.getElementById("stage"),svg=document.getElementById("world");
+const stage=document.getElementById("stage"),svg=document.getElementById("world");stage.classList.add("far");
 let V={s:.5,x:0,y:0},G=null;
 const apply=()=>cam.setAttribute("transform",`translate(${V.x.toFixed(1)},${V.y.toFixed(1)}) scale(${V.s.toFixed(4)})`);
 const clampS=s=>Math.max(.28,Math.min(2.6,s));
@@ -477,10 +487,10 @@ function say(t){radio.textContent=t;radioBox.classList.remove("flash");void radi
 function focusOn(X,Y,s){const w=stage.clientWidth,h=stage.clientHeight,mob=w<760;const cx=mob?w/2:(w-400)/2,cy=mob?h*.28:h*.52;G={s,x:cx-X*s,y:cy-Y*s}}
 let fr=0,deep=false,toldDeep=false;
 const bubEls=[...document.querySelectorAll(".bub")],REGP={dh:P(19,5,0),dl:P(6,20,0),blr:P(27,25,0)};
-function filterBubbles(){const w=stage.clientWidth,h=stage.clientHeight,mob=w<760,cy0=0;let cx=((panel.classList.contains("open")&&!mob?(w-400)/2:w/2)-V.x)/V.s,cy=((mob&&panel.classList.contains("open")?h*.28:h/2)-V.y)/V.s;let best="blr",bd=1e9;for(const k in REGP){const d=Math.hypot(REGP[k][0]-cx,REGP[k][1]-(cy+120));if(d<bd){bd=d;best=k}}if(active&&BY[active]){const st=BY[active];best={denobili:"dh",rajkamal:"dh",delhi:"dl"}[active]||"blr";const g=P(st.at[0],st.at[1],0);cx=g[0];cy=g[1]-60}const rad=Math.max(380,Math.min(w,h)*.55/V.s);bubEls.forEach(el=>{const show=el.dataset.reg===best&&Math.hypot(+el.dataset.x-cx,+el.dataset.y-cy)<rad;el.style.display=show?"":"none"})}
+function filterBubbles(){const w=stage.clientWidth,h=stage.clientHeight,mob=w<760,cy0=0;let cx=((panel.classList.contains("open")&&!mob?(w-400)/2:w/2)-V.x)/V.s,cy=((mob&&panel.classList.contains("open")?h*.28:h/2)-V.y)/V.s;let best="blr",bd=1e9;for(const k in REGP){const d=Math.hypot(REGP[k][0]-cx,REGP[k][1]-(cy+120));if(d<bd){bd=d;best=k}}if(active&&BY[active]){const st=BY[active];best={denobili:"dh",rajkamal:"dh",delhi:"dl"}[active]||"blr";const g=P(st.at[0],st.at[1],0);cx=g[0];cy=g[1]-60}const rad=Math.max(380,Math.min(w,h)*.55/V.s);const only=active?new Set():null;bubEls.forEach(el=>{const show=only?only.has(el.dataset.stop):el.dataset.reg===best&&Math.hypot(+el.dataset.x-cx,+el.dataset.y-cy)<rad;el.style.display=show?"":"none"})}
 let riding=false,lastReg="";const rideReg=q=>q.y<12&&q.x<30.6?"dh":q.x<12&&q.y<26.8?"dl":q.y>26&&q.x>19&&q.x<31?"pj":"blr";
 const RIDE={pj:"Next stop, Projects Junction! On your right: AI Anna's Kannada school, the ABSTRACTIONS building, the indiaciv war room and the planner tower. Tap the yellow board to see them all.",dh:"Now passing Sijua and Dhansar in Dhanbad: collieries, coal wagons, the Jharia fires, and the two schools where Shreya scored 92.3% and 96%.",dl:"Rolling into Ashok Vihar, North Delhi. That red-brick campus is Satyawati College, University of Delhi: three years of economics.",blr:"Welcome to Bengaluru! Khatabook, ANACITY in HSR Layout, Paybooks near Church Street and UB City, and the builder's district with all the projects."};
-function tick(){const z=V.s>.8;if(z!==deep){deep=z;if(z)filterBubbles();detailG.style.opacity=z?1:0;detailG.style.pointerEvents=z?"auto":"none";peopleG.style.display=z?"":"none";cloudG.style.opacity=z?0:1;hint.classList.toggle("gone",z);pinsG.style.opacity=z?0:1;pinsG.style.pointerEvents=z?"none":"auto";if(z&&!toldDeep&&!riding&&!active){toldDeep=true;say("Zoomed in! Look closer: fact bubbles on every building, people out for a walk, and 6 gold ₹ coins hidden around the island. Tap a coin to collect it.")}}
+function tick(){const z=V.s>.8;if(z!==deep){deep=z;stage.classList.toggle("far",!z);if(z)filterBubbles();detailG.style.opacity=z?1:0;detailG.style.pointerEvents=z?"auto":"none";peopleG.style.display=z?"":"none";cloudG.style.opacity=z?0:1;hint.classList.toggle("gone",z);pinsG.style.opacity=z?0:1;pinsG.style.pointerEvents=z?"none":"auto";if(z&&!toldDeep&&!riding&&!active){toldDeep=true;say("Zoomed in! Look closer: fact bubbles on every building, people out for a walk, and 6 gold ₹ coins hidden around the island. Tap a coin to collect it.")}}
 if(riding){const q=at(ts),p=P(q.x,q.y,24),w=stage.clientWidth,h=stage.clientHeight,s2=w<760?1:1.25;G={s:s2,x:w/2-p[0]*s2,y:h*.55-p[1]*s2};const r=rideReg(q);if(r!==lastReg){lastReg=r;say(RIDE[r])}}
 if(deep&&fr%12===0)filterBubbles();if(G){const k=.14;V.s+=(G.s-V.s)*k;V.x+=(G.x-V.x)*k;V.y+=(G.y-V.y)*k;if(Math.abs(G.s-V.s)<.001&&Math.abs(G.x-V.x)<.5&&Math.abs(G.y-V.y)<.5){V={...G};G=null}apply()}
 if(motion){fr++;ts+=.045;drawTrain();ms+=.006;drawMetro();if(fr%2===0){VEH.forEach(o=>{o.p=(o.p+o.v*2)%o.len});drawCars()}if(deep&&fr%2===0){PEOPLE.forEach(p=>{p.t+=p.v*p.dir*2;if(p.t>1){p.t=1;p.dir=-1}if(p.t<0){p.t=0;p.dir=1}});drawPeople()}if(!deep&&fr%3===0){CL.forEach(c=>{c.x+=c.v*3;if(c.x>2800)c.x=-200});drawClouds()}}
@@ -489,7 +499,7 @@ requestAnimationFrame(tick)}
 const pBody=document.getElementById("pBody"),pFoot=document.getElementById("pFoot"),pWhen=document.getElementById("pWhen"),intro=document.getElementById("intro"),toast=document.getElementById("toast");
 const visited=new Set();let active=null,toasted=false;
 const dots=document.getElementById("dots"),scoreTxt=document.getElementById("scoreTxt"),coinTxt=document.getElementById("coinTxt");
-function renderScore(){dots.innerHTML=STOPS.map(s=>`<i class="${visited.has(s.id)?"on":""}"></i>`).join("");scoreTxt.textContent=visited.size===STOPS.length?`All ${STOPS.length} stops`:`${visited.size} of ${STOPS.length} stops`;coinTxt.textContent=`${gotCoins.size}/${COINS.length}`}
+function renderScore(){document.getElementById("score").style.display=visited.size||gotCoins.size?"":"none";dots.innerHTML=STOPS.map(s=>`<i class="${visited.has(s.id)?"on":""}"></i>`).join("");scoreTxt.textContent=visited.size===STOPS.length?`All ${STOPS.length} stops`:`${visited.size} of ${STOPS.length} stops`;coinTxt.textContent=`${gotCoins.size}/${COINS.length}`}
 function renderPins(){document.querySelectorAll(".pin").forEach(g=>{const s=BY[g.dataset.stop];g.innerHTML=pinSvg(s,s.id===active,visited.has(s.id))});document.querySelectorAll("#chips button").forEach(b=>{b.classList.toggle("on",b.dataset.go===active);b.classList.toggle("done",visited.has(b.dataset.go))})}
 function showToast(h,p){document.getElementById("toastH").textContent=h;document.getElementById("toastP").textContent=p;toast.classList.add("show")}
 function open(id){if(id==="junction")return openJunction();const s=BY[id];if(!s)return;if(riding)setRide(false);active=id;visited.add(id);
@@ -497,7 +507,7 @@ pWhen.textContent=`Stop ${s.i+1} of ${STOPS.length} · ${s.place}`;
 pBody.innerHTML=`<span class="tag">${esc(s.when)}</span><h3>${esc(s.title)}</h3><p class="role">${esc(s.role)}</p><ul>${s.pts.map(p=>`<li>${esc(p)}</li>`).join("")}</ul>`;
 const nx=STOPS[s.i+1];
 pFoot.innerHTML=(s.link?`<a class="btn" href="${esc(s.link)}" target="_blank" rel="noopener">Click here</a>`:"")+(id==="paybooks"?`<button class="btn ghost" data-go="junction">Next stop: Projects Junction →</button>`:nx?`<button class="btn ghost" data-go="${nx.id}">Next stop: ${esc(nx.chip)} →</button>`:`<a class="btn ghost" href="#resume">Read the resume ↓</a>`);
-panel.classList.add("open");stage.classList.add("panel-open");intro.style.opacity=0;intro.style.pointerEvents="none";say(s.radio);
+spot([id]);panel.classList.add("open");stage.classList.add("panel-open");intro.style.opacity=0;intro.style.pointerEvents="none";say(s.radio);
 renderPins();renderScore();
 const fa=s.f||[s.at[0],s.at[1],s.at[2]*.5],p=P(fa[0],fa[1],fa[2]);focusOn(p[0],p[1],stage.clientWidth<760?.95:1.2);
 if(visited.size===STOPS.length&&!toasted){toasted=true;setTimeout(()=>showToast("Tour complete!","You've visited every stop. Want to talk about what I could build for your team?"),900)}}
@@ -505,11 +515,12 @@ function openJunction(){if(riding)setRide(false);active="junction";const pr=STOP
 pWhen.textContent="Projects Junction · Bengaluru";
 pBody.innerHTML=`<span class="tag">${pr.length} projects</span><h3>Projects Junction</h3><p class="role">Things I built myself, to test product ideas before they reach engineering.</p><div class="pj">${pr.map(s=>`<div class="pjr"><b>${esc(s.title)}</b><span>${esc(s.role)}</span><div class="btns"><button class="btn ghost sm" data-go="${s.id}">See it on the map</button><a class="btn sm" href="${esc(s.link)}" target="_blank" rel="noopener">Click here</a></div></div>`).join("")}</div>`;
 pFoot.innerHTML=`<button class="btn" data-go="${pr[0].id}">Start the project tour →</button>`;
-panel.classList.add("open");stage.classList.add("panel-open");intro.style.opacity=0;intro.style.pointerEvents="none";say("Platform 1, Projects Junction! Every building on this side of the tracks is something Shreya built herself: a Kannada tutor, a computing-history atlas, India as a strategy game and a goal-based investing planner.");renderPins();const p=P(27.5,32,30);focusOn(p[0],p[1],stage.clientWidth<760?.8:.95)}
-function close(){panel.classList.remove("open");stage.classList.remove("panel-open");active=null;intro.style.opacity="";intro.style.pointerEvents="";renderPins()}
+spot(pr.map(s=>s.id));panel.classList.add("open");stage.classList.add("panel-open");intro.style.opacity=0;intro.style.pointerEvents="none";say("Platform 1, Projects Junction! Every building on this side of the tracks is something Shreya built herself: a Kannada tutor, a computing-history atlas, India as a strategy game and a goal-based investing planner.");renderPins();const p=P(27.5,32,30);focusOn(p[0],p[1],stage.clientWidth<760?.8:.95)}
+function spot(ids){const sp=document.getElementById("spot");if(!ids){sp.style.display="none";return}const set=new Set(ids);document.getElementById("spotG").innerHTML=[...document.querySelectorAll("#things .hot")].filter(g=>set.has(g.dataset.stop)).map(g=>`<use href="#${g.id}"/>`).join("");sp.style.display=""}
+function close(){spot(null);panel.classList.remove("open");stage.classList.remove("panel-open");active=null;intro.style.opacity="";intro.style.pointerEvents="";renderPins()}
 function grabCoin(i){if(gotCoins.has(i))return;gotCoins.add(i);drawCoins();renderScore();say(`₹ Coin ${gotCoins.size} of ${COINS.length}! ${COINS[i].f}`);if(gotCoins.size===COINS.length)setTimeout(()=>showToast("All 6 coins found!","You explored every corner of the island. That kind of curiosity is exactly what I bring to product work. Say hi?"),900)}
 
-const chips=document.getElementById("chips");chips.insertAdjacentHTML("beforeend",STOPS.map(s=>`<button data-go="${s.id}">${esc(s.chip)}</button>`).join(""));
+const chips=document.getElementById("chips");chips.querySelector("span").insertAdjacentHTML("afterend",STOPS.filter(s=>PINL[s.id]).map(s=>`<button data-go="${s.id}">${esc(PINL[s.id])}</button>`).join(""));
 const thumb=(s,bg)=>{const p=P(s.at[0],s.at[1],0),top=s.at[2]+40;return `<svg viewBox="${(p[0]-120).toFixed(0)} ${(p[1]-top).toFixed(0)} 240 ${(top+50).toFixed(0)}" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect x="${p[0]-400}" y="${p[1]-600}" width="800" height="900" fill="${bg}"/><ellipse cx="${p[0]+8}" cy="${p[1]+8}" rx="100" ry="40" fill="rgba(0,0,0,.08)"/>${thumbs[s.id]||""}</svg>`};
 document.getElementById("tl").innerHTML=STOPS.filter(s=>!s.link).slice().reverse().map(s=>`<div class="row"><div class="th">${thumb(s,s.tc)}</div><div class="w">${esc(s.when)}<small>${esc(s.place)}</small></div><div><h3>${esc(s.title)}</h3><p class="r">${esc(s.role)}</p><ul>${s.pts.map(p=>`<li>${esc(p)}</li>`).join("")}</ul><button data-go="${s.id}">See it on the map ↑</button></div></div>`).join("");
 document.getElementById("pgrid").innerHTML=STOPS.filter(s=>s.link).map(s=>`<div class="pc"><div class="art">${thumb(s,s.tc)}</div><div class="in"><h3>${esc(s.title)}</h3><p>${esc(s.pts.join(" "))}</p><a href="${esc(s.link)}" target="_blank" rel="noopener">Click here</a></div></div>`).join("");
@@ -523,7 +534,7 @@ document.getElementById("reset").onclick=()=>{close();G=home()};
 const zoom=f=>{const w=stage.clientWidth/2,h=stage.clientHeight/2,base=G||V,s=clampS(base.s*f);G={s,x:w-(w-base.x)*s/base.s,y:h-(h-base.y)*s/base.s}};
 document.getElementById("zin").onclick=()=>zoom(1.35);document.getElementById("zout").onclick=()=>zoom(1/1.35);
 hint.onclick=()=>zoom(1.8);
-const mb=document.getElementById("motion");const setM=()=>{mb.textContent=motion?"Motion on":"Motion off";mb.setAttribute("aria-pressed",motion);stage.classList.toggle("still",!motion)};setM();mb.onclick=()=>{motion=!motion;setM()};
+const mb=document.getElementById("motion");const setM=()=>{mb.textContent=motion?"❚❚":"▶";mb.setAttribute("aria-label",motion?"Pause motion":"Play motion");mb.title=motion?"Pause motion":"Play motion";mb.setAttribute("aria-pressed",motion);stage.classList.toggle("still",!motion)};setM();mb.onclick=()=>{motion=!motion;setM()};
 
 let down=null,moved=false;
 const rideBtn=document.getElementById("ride");function setRide(v){riding=v;rideBtn.setAttribute("aria-pressed",v);rideBtn.textContent=v?"■ Stop riding":"🚂 Ride the train";if(v){close();lastReg="";if(!motion){motion=true;setM()}intro.style.opacity=0;intro.style.pointerEvents="none"}else{intro.style.opacity="";intro.style.pointerEvents=""}}
@@ -546,14 +557,14 @@ const dim=h=>{h=h.toLowerCase();if(GL.has(h))return h;let x=h.slice(1);if(x.leng
 const toNight=str=>str.replace(/fill="#[0-9a-f]{3,6}" data-n="(#[0-9a-f]{6})"/gi,'fill="$1"').replace(/#(?:[0-9a-f]{6}|[0-9a-f]{3})(?![0-9a-f])/gi,dim);
 const G3=["sea","ground","things"].map(id=>document.getElementById(id)),DAY=G3.map(g=>g.innerHTML);let NIGHT=null;
 const nb=document.getElementById("night");
-const setNight=v=>{if(v&&!NIGHT)NIGHT=DAY.map(toNight);G3.forEach((g,i)=>g.innerHTML=v?NIGHT[i]:DAY[i]);stage.classList.toggle("night",v);stage.style.background=v?nightBg:dayBg;nb.textContent=v?"☀️ Day":"🌙 Night";nb.setAttribute("aria-pressed",v)};
+const setNight=v=>{if(v&&!NIGHT)NIGHT=DAY.map(toNight);G3.forEach((g,i)=>g.innerHTML=v?NIGHT[i]:DAY[i]);stage.classList.toggle("night",v);stage.style.background=v?nightBg:dayBg;nb.textContent=v?"☀️":"🌙";nb.title=v?"Day":"Night";nb.setAttribute("aria-label",v?"Switch to day":"Switch to night");nb.setAttribute("aria-pressed",v)};
 const dark=matchMedia("(prefers-color-scheme: dark)"),themeDark=()=>{const t=document.documentElement.dataset.theme;return t?t==="dark":dark.matches};
 let userPick=false;nb.onclick=()=>{userPick=true;setNight(!stage.classList.contains("night"))};
 dark.addEventListener("change",()=>{if(!userPick)setNight(themeDark())});
 new MutationObserver(()=>{if(!userPick)setNight(themeDark())}).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
 const NQ=new URLSearchParams(location.search).get("night");setNight(NQ?NQ==="1":themeDark())}
 if(SEASON.radio)radio.textContent=SEASON.radio;
-{const sb=document.getElementById("season");sb.textContent=SEASON.emoji+" "+SEASON.name;sb.setAttribute("aria-label","Season: "+SEASON.name+". Switch season");sb.onclick=()=>{const n=SKEYS[(SKEYS.indexOf(SKEY)+1)%SKEYS.length],u=new URL(location.href);u.searchParams.set("season",n);u.searchParams.set("night",stage.classList.contains("night")?"1":"0");location.href=u.toString()}}
+{const sb=document.getElementById("season");sb.textContent=SEASON.emoji;sb.title="Season: "+SEASON.name;sb.setAttribute("aria-label","Season: "+SEASON.name+". Switch season");sb.onclick=()=>{const n=SKEYS[(SKEYS.indexOf(SKEY)+1)%SKEYS.length],u=new URL(location.href);u.searchParams.set("season",n);u.searchParams.set("night",stage.classList.contains("night")?"1":"0");location.href=u.toString()}}
 (()=>{const kind=SEASON.fx,cv=document.getElementById("fx");if(!kind)return;const cx=cv.getContext("2d"),reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;let W=0,H=0,dpr=1;const fit=()=>{dpr=Math.min(2,devicePixelRatio||1);W=stage.clientWidth;H=stage.clientHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)};fit();addEventListener("resize",fit);
 const n={snow:140,rain:180,petals:46,sparks:70}[kind],P2=[];const mk=(y)=>({x:Math.random()*W,y:y??Math.random()*H,r:kind==="snow"?1+Math.random()*2.6:kind==="petals"?3+Math.random()*3:1+Math.random()*1.6,v:kind==="rain"?9+Math.random()*5:kind==="snow"?.4+Math.random()*.9:kind==="petals"?.6+Math.random()*.7:-.3-Math.random()*.6,ph:Math.random()*6.28,c:["#ff9fc4","#ffd1e1","#ffffff","#ffb3cf"][Math.floor(Math.random()*4)],h:["#ffd84d","#ff9a2e","#fff1b0","#ff5fa2"][Math.floor(Math.random()*4)]});for(let i=0;i<n;i++)P2.push(mk());
 const draw=()=>{cx.clearRect(0,0,W,H);for(const p of P2){if(kind==="snow"){cx.fillStyle="rgba(255,255,255,.85)";cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.28);cx.fill()}else if(kind==="rain"){cx.strokeStyle="rgba(220,235,245,.55)";cx.lineWidth=1.2;cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(p.x-2,p.y+12);cx.stroke()}else if(kind==="petals"){cx.fillStyle=p.c;cx.beginPath();cx.ellipse(p.x,p.y,p.r,p.r*.55,p.ph,0,6.28);cx.fill()}else{cx.fillStyle=p.h;cx.globalAlpha=.5+.5*Math.sin(p.ph*3);cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.28);cx.fill();cx.globalAlpha=1}}};

@@ -7,7 +7,7 @@
 <meta name="claude:search" content="An interactive portfolio for a product manager, built as a playable isometric miniature island. A toy train runs from Dhanbad to Delhi to Bengaluru past moving autos, a metro and drifting clouds; zooming in reveals people walking, fact bubbles on every building and hidden gold coins to collect. It looks like an illustrated city-builder or game map, with a bold black and yellow site around it.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;700&family=Noto+Sans+Kannada:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=Noto+Sans+Kannada:wght@700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#111111);--ink:light-dark(#111111,#f3f3f0);--mute:light-dark(#5b5b5b,#a9a9a4);--line:light-dark(#e3e3e0,#2c2c2a);--card:light-dark(#ffffff,#1b1b1a);--y:#ffc20e;--yi:#111111}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -40,7 +40,7 @@ nav .cta:hover{background:var(--ink);opacity:.85}
 </style>
 <header><div class="wrap">
 <a class="logo" href="#top"><img src="me-avatar.jpg" alt="" width="42" height="42"><span>Shreya<small>Product manager</small></span></a>
-<nav><a href="#top">Journey</a><a href="#projects">Projects</a><a href="#resume">Resume</a><a class="cta" href="#contact">Get in touch</a></nav>
+<nav><a href="#work">Work</a><a href="#projects">Projects</a><a href="travel.html">Travel</a><a href="shelf.html">Shelf</a><a class="cta" href="#contact">Say hi</a></nav>
 </div></header>
 
 <style>
@@ -147,13 +147,12 @@ nav .cta:hover{background:var(--ink);opacity:.85}
 <svg id="world" aria-label="Isometric map. Drag to move, zoom in to discover more, click a building to read about it."><g id="cam"></g></svg>
 <canvas id="fx" aria-hidden="true"></canvas>
 <div class="intro" id="intro">
-<div class="me"><img src="me-avatar.jpg" alt="Shreya" width="64" height="64"><h1>Shreya</h1></div>
-<p>Product manager in Bengaluru. I build 0 to 1 and AI products. Take the train through my story, from Dhanbad to Delhi to Bengaluru.</p>
-<div class="btns"><button class="btn" id="start">Start the journey</button><a class="skip" href="#resume">Skip to resume ↓</a></div>
+<div class="me"><img src="me-avatar.jpg" alt="Shreya" width="56" height="56"><div><h1>Shreya</h1><p>Product manager in Bengaluru.<br>I build 0 to 1 and AI products.</p></div></div>
+<div class="btns"><button class="btn" id="start"><span class="live"></span>Tune in to my story</button><a class="skip" href="#work">See my work</a></div>
 </div>
 <div class="score" id="score" aria-live="polite"><span class="dots" id="dots"></span><span id="scoreTxt">0 of 13 stops</span><span class="cn"><i></i><span id="coinTxt">0/6</span></span></div>
 <div class="hint" id="hint">Zoom in to discover more ＋</div>
-<div class="radio" id="radioBox" aria-live="polite"><b><i></i>98.3 Mira FM, your guide</b><span id="radio">Tune in: the train is leaving Dhanbad. Press Start the journey, or zoom in and go coin hunting.</span></div>
+<div class="radio" id="radioBox" aria-live="polite"><b><i></i>98.3 Mira FM, your guide</b><span id="radio">98.3 Mira FM. Press Tune in and I'll show you around.</span></div>
 <div class="ctrls"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="reset" aria-label="Reset view" title="Reset view">⟲</button><button id="motion" aria-pressed="true" title="Motion">❚❚</button><button id="night" aria-pressed="false" title="Night">🌙</button><button id="season" title="Change season">Season</button></div>
 <button class="btn ride" id="ride" aria-pressed="false">🚂 Ride the train</button>
 <aside class="panel" id="panel" aria-live="polite">
@@ -184,9 +183,9 @@ nav .cta:hover{background:var(--ink);opacity:.85}
 .row button{margin-top:10px;border:1px solid var(--ink);background:none;border-radius:6px;padding:8px 12px;min-height:40px;font-size:14px;font-weight:700}
 @media(max-width:760px){.row{grid-template-columns:88px minmax(0,1fr);gap:8px 16px}.row .th{width:88px;height:72px}.row>div:last-child{grid-column:1/-1}}
 </style>
-<section class="sec" id="resume"><div class="wrap">
-<h2>From Dhanbad<br><span class="hl">to Bengaluru.</span></h2>
-<p class="lede">Four and a half years building HR-tech and proptech products from scratch.</p>
+<section class="sec" id="work"><div class="wrap">
+<h2>Work</h2>
+<p class="lede">3.5 years taking products from zero to shipped.</p>
 <div class="tl" id="tl"></div>
 </div></section>
 
@@ -225,9 +224,8 @@ nav .cta:hover{background:var(--ink);opacity:.85}
 .pc a{align-self:flex-start;background:var(--y);color:var(--yi);font-weight:700;text-decoration:none;padding:10px 14px;border-radius:6px;min-height:44px;display:inline-flex;align-items:center}
 </style>
 <section class="sec" id="projects"><div class="wrap">
-<h2>Things I<br><span class="hl">built myself.</span></h2>
-<p class="lede">Seven prototypes, case studies and pitches I built on my own, each starting from a real problem.</p>
-<div class="pf" id="pf" role="group" aria-label="Filter projects"></div>
+<h2>Projects</h2>
+<p class="lede">Things I built on my own, each from a real problem.</p>
 <div class="pgrid" id="pgrid"></div>
 </div></section>
 
@@ -243,19 +241,23 @@ nav .cta:hover{background:var(--ink);opacity:.85}
 @media(max-width:760px){.cw{grid-template-columns:minmax(0,1fr)}.pic{max-width:300px;justify-self:center}}
 footer{padding:24px 0;font-size:14px;color:var(--mute)}
 </style>
+<section class="sec" id="beyond"><div class="wrap">
+<h2>Off the clock</h2>
+<div class="bw"><a class="bwc" href="travel.html"><span class="k">Travel</span><b>13 places, 4 countries in 2026</b><span class="go">See the map →</span></a><a class="bwc" href="shelf.html"><span class="k">Shelf</span><b>Books I'm reading, films I love</b><span class="go">Open the shelf →</span></a></div>
+</div></section>
+
 <section class="sec" id="contact"><div class="wrap">
-<div class="cw"><div><h2>Let's build<br>something.</h2>
-<p class="cp">From a coal town in Jharkhand to building HR and proptech products in Bengaluru. If you're building something people use every day, I'd love to talk.</p>
+<div class="cw"><div><h2>Say hi.</h2>
+<p class="cp">Building something people use every day? I'd love to hear about it.</p>
 <div class="ct"><a href="mailto:15shreya00@gmail.com">15shreya00@gmail.com</a><a href="https://linkedin.com/in/shreya-jha15">LinkedIn</a><a href="https://www.instagram.com/milestogomiles/" target="_blank" rel="noopener">Instagram</a><a href="https://x.com/miless_15" target="_blank" rel="noopener">X / Twitter</a><span>Based in Bengaluru.</span></div></div>
 <img class="pic" src="me.jpg" alt="Shreya by a canal" width="700" height="1000"></div>
 </div></section>
-<footer><div class="wrap">Built as a small isometric game. Drag the map, zoom in, collect all thirteen stops and six coins.</div></footer>
+<footer><div class="wrap">Shreya · Bengaluru · shreyaj.in</div></footer>
 
 <script>
 {
 const STOPS=[
 {id:"denobili",chip:"De Nobili",when:"Class 10 · 2017",place:"Sijua, Dhanbad",title:"De Nobili School, Sijua",role:"Class 10, 2017 · 92.3%",pts:["Finished Class 10 at De Nobili School in Sijua with 92.3%.","A Jesuit school in the coal belt west of Dhanbad city, with collieries right next door."],at:[16.1,3.8,72],f:[19,5,30],tc:"#c9bf95",radio:"Morning from 98.3 Mira FM. First stop: Sijua in Dhanbad, coal country. De Nobili School is where Shreya finished Class 10 in 2017, with 92.3%."},
-{id:"rajkamal",chip:"Rajkamal",when:"Class 12",place:"Ashok Nagar, Dhansar, Dhanbad",title:"Rajkamal Saraswati Vidya Mandir",role:"Class 12 · 96%",pts:["Finished Class 12 at Rajkamal Saraswati Vidya Mandir in Dhanbad with 96%.","Then left the coal town for college in Delhi."],at:[21.6,3.4,64],f:[19,5,30],tc:"#c9bf95",radio:"Still in Dhanbad: Rajkamal Saraswati Vidya Mandir, where Shreya finished Class 12 with 96%. Next train: Delhi."},
 {id:"delhi",chip:"Delhi",when:"2019 to 2022",place:"Ashok Vihar, North Delhi",title:"Satyawati College, University of Delhi",role:"B.A. (Hons) Economics, 8.3 CGPA",pts:["B.A. (Hons) Economics at Satyawati College, a University of Delhi college in Ashok Vihar Phase III, North Delhi.","Selected for HPAIR (Harvard) from 100,000+ Asia-Pacific applicants in 2021."],at:[5.5,17.5,78],tc:"#e2cf9e",radio:"Pulling into Ashok Vihar, North Delhi: Satyawati College, University of Delhi. Three years of economics, plus a Harvard HPAIR seat picked from over 100,000 applicants. Next stop, Bengaluru."},
 {id:"khatabook",chip:"Khatabook",when:"Jan 2022 to May 2022",place:"Bengaluru",title:"Khatabook",role:"User Research Intern",pts:["Analyzed 1,000+ users with SQL and Tableau to find why loans were dropping off, which fed into lending and feature decisions on Buy Now Pay Later and bill discounting."],at:[18,20,58],tc:"#a6cc6e",radio:"Welcome to Bengaluru. First stop in the city is Khatabook, where Shreya dug into why small-shop loans dropped off."},
 {id:"anacity",chip:"ANACITY",when:"Jul 2022 to May 2025",place:"HSR Layout, Bengaluru",title:"ANACITY (ANAROCK)",role:"Associate Product Manager I and II",pts:["Built a post-possession mobile and web platform from scratch for real-estate developers including Mahindra Lifespaces, Birla, Signature Global, Auro Realty and Puravankara.","Led the ground-up launch of the BNW UAE post-sales app, owning the roadmap, PRDs and shipped features.","Drove the residential-to-commercial pivot, ANACITY Business, which brought in clients like Nucleus Office Parks (Blackstone).","Reworked the Ads UX flow, lifting leads by 40% the next quarter, and owned the app redesign that converted 6 white-label clients in India and 5 in the UAE.","Integrated SmartQ into the SPARK employee app so 40,000+ users could order food in-app, and led the SAP and SFDC integrations for Signature Global and Kolte Patil."],at:[26,16.5,150],tc:"#a6cc6e",radio:"Welcome to HSR Layout. These towers are ANACITY. Watch the apartments turn into a business park: that's the residential-to-commercial pivot Shreya drove."},
@@ -270,11 +272,10 @@ const STOPS=[
 ];
 const BUBBLES=[
 {s:"denobili",g:[16.1,3.8,58],t:"Class 10 · 92.3%",b:"De Nobili School, Sijua · 2017"},
-{s:"rajkamal",g:[21.6,3.4,50],t:"Class 12 · 96%",b:"Rajkamal Saraswati Vidya Mandir"},
 {s:"denobili",g:[18.2,7.6,-8],t:"Open-cast coal mine",b:"Right behind the school in Sijua"},
 {s:"denobili",g:[18.9,3.7,96],t:"Colliery pit-head",b:"Coal wagons roll past the school gate"},
-{s:"rajkamal",g:[22.7,9.4,10],t:"Jharia coalfield fires",b:"Burning underground for about a century"},
-{s:"rajkamal",g:[26,6.6,24],t:"Dhansar",b:"Bazaar, homes and Rajkamal school"},
+{s:"denobili",g:[22.7,9.4,10],t:"Jharia coalfield fires",b:"Burning underground for about a century"},
+{s:"denobili",g:[26,6.6,24],t:"Dhansar",b:"Bazaar, homes and Rajkamal school"},
 {s:"delhi",g:[4.6,16.6,60],t:"Satyawati College, DU",b:"Ashok Vihar, North Delhi"},
 {s:"delhi",g:[3.8,20.5,40],t:"B.A. (Hons) Economics",b:"2019 to 2022 · 8.3 CGPA"},
 {s:"delhi",g:[8,23,62],t:"HPAIR, Harvard, 2021",b:"Picked from 100,000+ applicants"},
@@ -304,6 +305,20 @@ const COINS=[
 {g:[23.3,34.5,4],f:"Anna means elder brother in Kannada, which is why the tutor is called AI Anna."},
 {g:[17,41.4,4],f:"Bengaluru's old nickname is the Garden City, for its parks and tree-lined roads."}
 ];
+const SHORT={
+denobili:{chip:"Dhanbad",when:"2007 to 2019",place:"Dhanbad, Jharkhand",title:"Dhanbad",role:"Where I grew up",pts:["School in a coal town: 92.3% in Class 10, 96% in Class 12."],radio:"First stop, Dhanbad. Coal country, and where Shreya grew up."},
+delhi:{role:"B.A. (Hons) Economics · 8.3 CGPA",pts:["Economics at the University of Delhi. Picked for Harvard's HPAIR from 100,000+ applicants."],radio:"Delhi. Three years of economics, and a Harvard HPAIR seat."},
+khatabook:{pts:["Found why small-shop loans dropped off, from 1,000+ users' data."],radio:"Bengaluru! First product work: why small-shop loans dropped off."},
+anacity:{pts:["Built a residents' platform from scratch, launched it in the UAE, and pivoted it to offices.","+40% leads, 11 white-label clients."],radio:"ANACITY. Apartments to office parks: the pivot Shreya drove."},
+paybooks:{pts:["Replaced Workday ($2M a year) with leave modules built from scratch.","Owns Recruitment with AI applicant tracking, for 15,000 employees in 50 countries."],radio:"Paybooks. A $2M-a-year Workday bill, replaced from scratch."},
+anna:{pts:["A spoken Kannada course with an AI tutor you talk to."],radio:"AI Anna: learn to speak Kannada by talking to an AI."},
+abstractions:{pts:["Computing history from 1400 to 2025, on a globe and a timeline."],radio:"Abstractions: the people and places behind computing."},
+hex:{pts:["Every Indian district on a strategy-game hex map, from public data."],radio:"indiaciv: India's economy as a strategy game."},
+zfh:{pts:["Turns your money goals into a fund plan."],radio:"The Goal Planner: from money goals to a fund plan."},
+rjmira:{pts:["An AI host that keeps empty voice rooms talking."],radio:"That's me! An AI host for empty voice rooms."},
+credits:{pts:["Shows what each AI prompt costs before you send it."],radio:"Credits: see what every AI prompt costs."},
+dezerv:{pts:["Turns a portfolio check-up into a goal-based plan."],radio:"Last stop, Dezerv: from portfolio check-up to a plan."}};
+STOPS.forEach(s=>Object.assign(s,SHORT[s.id]||{}));
 const BY={};STOPS.forEach((s,i)=>{s.i=i;BY[s.id]=s});
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
@@ -383,7 +398,7 @@ mark(13.4,22.2,20.5,24);mark(32,24.9,39.5,25.8);
 B({x:14,y:10,w:3,d:.7,h:14,c:"#b8463c",top:"#e8e1d0",rim:false,sign:{t:"DHANBAD JN",bg:"#ffc20e",fg:"#111"}});
 B({x:14.6,y:2.8,w:3,d:2,h:32,c:"#f1e6cc",win:"#7aa5c4",roof:"#2f5d9e",door:"#6b3f2a"},"denobili");
 (()=>{const p=P(16.1,4.8,26);add(16.1+4.9+.02,`<rect x="${p[0]-34}" y="${p[1]-9}" width="68" height="15" rx="2" fill="#2f5d9e" stroke="#111" stroke-width="1"/><text x="${p[0]}" y="${p[1]+2}" font-family="Archivo,sans-serif" font-weight="700" font-size="9.5" fill="#fff" text-anchor="middle">DE NOBILI SCHOOL</text>`,"denobili")})();
-B({x:20.2,y:2.4,w:2.8,d:2,h:34,c:"#f3e0b8",win:"#7aa5c4",top:"#d9cfbf",door:"#7a3b1d",tank:1,sign:{t:"RSVM",bg:"#e4572e"}},"rajkamal");
+B({x:20.2,y:2.4,w:2.8,d:2,h:34,c:"#f3e0b8",win:"#7aa5c4",top:"#d9cfbf",door:"#7a3b1d",tank:1,sign:{t:"RSVM",bg:"#e4572e"}},"denobili");
 
 
 B({x:13.6,y:4,w:1,d:1,h:12,c:"#e7dcc0",roof:"#a35d3d",rh:9});
@@ -511,7 +526,7 @@ const drawClouds=()=>{cloudG.innerHTML=CL.map(cloud).join("")};
 const drawMetro=()=>{const t=(Math.sin(ms)+1)/2,y=13.2+t*8.6;metroG.innerHTML=[0,1,2].map(k=>box({x:38.28,y:y+k*1.05,w:.64,d:1,h:10,z0:34,c:"#8e44ad",top:"#e9e4f2",rim:false})).join("")};
 drawTrain();drawCars();drawClouds();drawMetro();
 
-const stage=document.getElementById("stage"),svg=document.getElementById("world");stage.classList.add("far");
+const stage=document.getElementById("stage"),svg=document.getElementById("world");stage.classList.add("far","pre");let calm=true;
 let V={s:.5,x:0,y:0},G=null;
 const apply=()=>cam.setAttribute("transform",`translate(${V.x.toFixed(1)},${V.y.toFixed(1)}) scale(${V.s.toFixed(4)})`);
 const clampS=s=>Math.max(.28,Math.min(2.6,s));
@@ -528,7 +543,7 @@ const RIDE={pj:"Next stop, Projects Junction! On your right: AI Anna's Kannada s
 function tick(){const z=V.s>.8;if(z!==deep){deep=z;stage.classList.toggle("far",!z);if(z)filterBubbles();detailG.style.opacity=z?1:0;detailG.style.pointerEvents=z?"auto":"none";peopleG.style.display=z?"":"none";cloudG.style.opacity=z?0:1;hint.classList.toggle("gone",z);pinsG.style.opacity=z?0:1;pinsG.style.pointerEvents=z?"none":"auto";if(z&&!toldDeep&&!riding&&!active){toldDeep=true;say("Zoomed in! Look closer: fact bubbles on every building, people out for a walk, and 6 gold ₹ coins hidden around the island. Tap a coin to collect it.")}}
 if(riding){const q=at(ts),p=P(q.x,q.y,24),w=stage.clientWidth,h=stage.clientHeight,s2=w<760?1:1.25;G={s:s2,x:w/2-p[0]*s2,y:h*.55-p[1]*s2};const r=rideReg(q);if(r!==lastReg){lastReg=r;say(RIDE[r])}}
 if(deep&&fr%12===0)filterBubbles();if(G){const k=.14;V.s+=(G.s-V.s)*k;V.x+=(G.x-V.x)*k;V.y+=(G.y-V.y)*k;if(Math.abs(G.s-V.s)<.001&&Math.abs(G.x-V.x)<.5&&Math.abs(G.y-V.y)<.5){V={...G};G=null}apply()}
-if(motion){fr++;const lf=LITE?2:1;ts+=.045;ms+=.006;if(fr%lf===0){drawTrain();drawMetro()}if(fr%(2*lf)===0){VEH.forEach(o=>{o.p=(o.p+o.v*2)%o.len});drawCars()}if(deep&&fr%2===0){PEOPLE.forEach(p=>{p.t+=p.v*p.dir*2;if(p.t>1){p.t=1;p.dir=-1}if(p.t<0){p.t=0;p.dir=1}});drawPeople()}if(!deep&&fr%3===0){CL.forEach(c=>{c.x+=c.v*3;if(c.x>2800)c.x=-200});drawClouds()}}
+if(motion){fr++;const lf=LITE?2:1;ts+=.045;ms+=.006;if(fr%lf===0){drawTrain();drawMetro()}if(!calm&&fr%(2*lf)===0){VEH.forEach(o=>{o.p=(o.p+o.v*2)%o.len});drawCars()}if(deep&&fr%2===0){PEOPLE.forEach(p=>{p.t+=p.v*p.dir*2;if(p.t>1){p.t=1;p.dir=-1}if(p.t<0){p.t=0;p.dir=1}});drawPeople()}if(!deep&&fr%3===0){CL.forEach(c=>{c.x+=c.v*3;if(c.x>2800)c.x=-200});drawClouds()}}
 requestAnimationFrame(tick)}
 
 const pBody=document.getElementById("pBody"),pFoot=document.getElementById("pFoot"),pWhen=document.getElementById("pWhen"),intro=document.getElementById("intro"),toast=document.getElementById("toast");
@@ -537,7 +552,7 @@ const dots=document.getElementById("dots"),scoreTxt=document.getElementById("sco
 function renderScore(){document.getElementById("score").style.display=visited.size||gotCoins.size?"":"none";dots.innerHTML=STOPS.map(s=>`<i class="${visited.has(s.id)?"on":""}"></i>`).join("");scoreTxt.textContent=visited.size===STOPS.length?`All ${STOPS.length} stops`:`${visited.size} of ${STOPS.length} stops`;coinTxt.textContent=`${gotCoins.size}/${COINS.length}`}
 function renderPins(){document.querySelectorAll(".pin").forEach(g=>{const s=BY[g.dataset.stop];g.innerHTML=pinSvg(s,s.id===active,visited.has(s.id))});document.querySelectorAll("#chips button").forEach(b=>{b.classList.toggle("on",b.dataset.go===active);b.classList.toggle("done",visited.has(b.dataset.go))})}
 function showToast(h,p){document.getElementById("toastH").textContent=h;document.getElementById("toastP").textContent=p;toast.classList.add("show")}
-function open(id){if(id==="junction")return openJunction();const s=BY[id];if(!s)return;if(riding)setRide(false);active=id;visited.add(id);
+function open(id){stage.classList.remove("pre");calm=false;document.getElementById("radioBox").classList.add("on");if(id==="junction")return openJunction();const s=BY[id];if(!s)return;if(riding)setRide(false);active=id;visited.add(id);
 pWhen.textContent=`Stop ${s.i+1} of ${STOPS.length} · ${s.place}`;
 pBody.innerHTML=`<span class="tag">${esc(s.when)}</span><h3>${esc(s.title)}</h3><p class="role">${esc(s.role)}</p><ul>${s.pts.map(p=>`<li>${esc(p)}</li>`).join("")}</ul>`;
 const nx=STOPS[s.i+1];
@@ -558,7 +573,11 @@ function grabCoin(i){if(gotCoins.has(i))return;gotCoins.add(i);drawCoins();rende
 
 const chips=document.getElementById("chips");chips.querySelector("span").insertAdjacentHTML("afterend",STOPS.filter(s=>STORY.has(s.id)).map(s=>`<button data-go="${s.id}">${esc(PINL[s.id])}</button>`).join(""));
 const thumb=(s,bg)=>{const p=P(s.at[0],s.at[1],0),top=s.at[2]+40;return `<svg viewBox="${(p[0]-120).toFixed(0)} ${(p[1]-top).toFixed(0)} 240 ${(top+50).toFixed(0)}" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect x="${p[0]-400}" y="${p[1]-600}" width="800" height="900" fill="${bg}"/><ellipse cx="${p[0]+8}" cy="${p[1]+8}" rx="100" ry="40" fill="rgba(0,0,0,.08)"/>${thumbs[s.id]||""}</svg>`};
-document.getElementById("tl").innerHTML=STOPS.filter(s=>!s.link).slice().reverse().map(s=>`<div class="row"><div class="th">${thumb(s,s.tc)}</div><div class="w">${esc(s.when)}<small>${esc(s.place)}</small></div><div><h3>${esc(s.title)}</h3><p class="r">${esc(s.role)}</p><ul>${s.pts.map(p=>`<li>${esc(p)}</li>`).join("")}</ul><button data-go="${s.id}">See it on the map ↑</button></div></div>`).join("");
+const JOBS=[{id:"paybooks",when:"2025 to now",org:"Paybooks (TransPerfect)",role:"Associate Product Manager",line:"Replaced Workday ($2M a year) with leave modules built from scratch. Owns Recruitment, with AI applicant tracking, for 15,000 employees in 50 countries."},
+{id:"anacity",when:"2022 to 2025",org:"ANACITY (ANAROCK)",role:"Associate Product Manager I and II",line:"Built a residents' platform from scratch, launched it in the UAE and pivoted it to office parks. +40% leads, 11 white-label clients."},
+{id:"khatabook",when:"2022",org:"Khatabook",role:"User Research Intern",line:"Found why small-shop loans dropped off, from 1,000+ users' data."},
+{id:"delhi",when:"2019 to 2022",org:"University of Delhi",role:"B.A. (Hons) Economics · 8.3 CGPA",line:"Satyawati College. Selected for Harvard's HPAIR from 100,000+ applicants."}];
+document.getElementById("tl").innerHTML=JOBS.map(w=>`<div class="wr"><div class="wd">${esc(w.when)}</div><div><h3>${esc(w.org)}</h3><p class="wro">${esc(w.role)}</p><p>${esc(w.line)}</p></div><button class="wm" data-go="${w.id}" aria-label="Show ${esc(w.org)} on the map">Map ↗</button></div>`).join("");
 const PROJECTS=[
 {id:"anna",t:"AI Anna · Daily Kannada",k:["AI","Live"],c:"ai",prob:"People who move to Bengaluru want to speak everyday Kannada, but most apps teach the script, not real conversations.",built:"A 14-chapter spoken Kannada course where the AI tutor Anna holds spoken conversations that learners answer from English prompts, with streaks and XP.",link:"https://learning-with-ai-anna.vercel.app/"},
 {id:"rjmira",t:"RJ Mira, an AI host for FRND",k:["AI","Voice","Pitch"],c:"ai",prob:"On a voice-only app, first conversations die in silent rooms, and human RJs can't host every room at 11pm.",built:"An AI radio jockey on Sarvam's speech and chat APIs that hosts icebreaker games in Hinglish and keeps the room warm.",link:"https://voice-dost-games.lovable.app/"},
@@ -568,13 +587,11 @@ const PROJECTS=[
 {id:"hex",t:"indiaciv: India as a strategy game",k:["Data","Live"],c:"data",prob:"India's economy is hard to picture from tables of district data.",built:"Every district on a hex map built from public data, with yields like a strategy game: population, food, production, science, culture and GDP as gold.",link:"https://indiaciv-six.vercel.app/"},
 {id:"abstractions",t:"Abstractions: From Transistors to Transformers",k:["Data","Live"],c:"data",prob:"Computing history is usually told as a list of dates, not the people and places behind it.",built:"An atlas of computing from 1400 to 2025, with a globe, a timeline, historical trails and a trivia quiz.",link:"https://transistor-to-transformer.vercel.app/"}];
 const PROJ_BY=Object.fromEntries(PROJECTS.map(p=>[p.id,p]));
-const PF=[["all","All"],["ai","AI"],["fin","Fintech"],["data","Data and history"]];
-document.getElementById("pf").innerHTML=PF.map(([k,l],i)=>`<button data-pf="${k}" aria-pressed="${i===0}">${l} <span>${k==="all"?PROJECTS.length:PROJECTS.filter(p=>p.c===k).length}</span></button>`).join("");
-document.getElementById("pgrid").innerHTML=PROJECTS.map(p=>`<article class="pc2" data-c="${p.c}"><a class="shot" href="${esc(p.link)}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="shots/${p.id}.jpg" alt="" loading="lazy" width="800" height="500"></a><div class="in"><div class="tags">${p.k.map(t=>`<span>${esc(t)}</span>`).join("")}</div><h3>${esc(p.t)}</h3><p class="k">The problem</p><p>${esc(p.prob)}</p><p class="k">What I built</p><p>${esc(p.built)}</p><a class="go" href="${esc(p.link)}" target="_blank" rel="noopener">Open the project ↗</a></div></article>`).join("");
-document.getElementById("pf").addEventListener("click",e=>{const b=e.target.closest("[data-pf]");if(!b)return;const k=b.dataset.pf;document.querySelectorAll("#pf button").forEach(x=>x.setAttribute("aria-pressed",x===b));document.querySelectorAll("#pgrid .pc2").forEach(c=>c.hidden=!(k==="all"||c.dataset.c===k))});
+const ONE={anna:"Speak everyday Kannada by talking to an AI tutor.",rjmira:"An AI host that keeps empty voice rooms talking.",credits:"See what each AI prompt costs before you send it.",dezerv:"Turns a portfolio check-up into a goal-based plan.",zfh:"Turns money goals into a fund plan.",hex:"India's districts as a strategy-game map.",abstractions:"Computing history on a globe and a timeline."};
+document.getElementById("pgrid").innerHTML=PROJECTS.map(p=>`<a class="pc3" href="${esc(p.link)}" target="_blank" rel="noopener"><span class="shot"><img src="shots/${p.id}.jpg" alt="" loading="lazy" width="800" height="500"></span><span class="in"><span class="tg">${esc(p.k[0])}</span><b>${esc(p.t)}</b><span class="d">${esc(ONE[p.id]||"")}</span></span></a>`).join("");
 
 document.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(!g)return;if(!stage.contains(g))document.getElementById("top").scrollIntoView();open(g.dataset.go)});
-document.getElementById("start").onclick=()=>open("denobili");
+document.getElementById("start").onclick=()=>{stage.classList.remove("pre");calm=false;document.getElementById("radioBox").classList.add("on");open("denobili")};
 document.getElementById("pClose").onclick=close;
 document.getElementById("toastX").onclick=()=>toast.classList.remove("show");
 document.getElementById("toastGo").onclick=()=>toast.classList.remove("show");
@@ -620,5 +637,77 @@ const step=()=>{if(!stage.classList.contains("still")){for(const p of P2){p.ph+=
 draw();if(!reduce)requestAnimationFrame(step)})();
 }
 </script>
+<style>
+/* ---- calm system: replaces the neo-brutalist look ---- */
+:root{--bg:light-dark(#faf8f4,#141413);--ink:light-dark(#1d1c1a,#f2efe9);--mute:light-dark(#6b6760,#a8a39a);--line:light-dark(#e7e2d8,#2c2a27);--card:light-dark(#ffffff,#1c1b19);--soft:light-dark(#f2eee6,#1a1917);--acc:light-dark(#2f6b4f,#86c9a6);--acci:light-dark(#ffffff,#0f2018);--y:var(--acc);--yi:var(--acci);--sh:0 1px 2px rgba(0,0,0,.06),0 8px 24px rgba(0,0,0,.08)}
+body{font:16px/1.6 Inter,system-ui,sans-serif;letter-spacing:-.005em}
+h1,h2,h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;letter-spacing:-.01em;line-height:1.05}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+header{border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px)}
+.logo img{border:0;width:38px;height:38px}
+.logo span{font:600 14px/1.2 Inter,sans-serif}
+nav a{font-size:15px;color:var(--mute)}nav a:hover{background:none;color:var(--ink)}
+nav .cta{background:var(--ink);color:var(--bg);border-radius:999px;padding:9px 16px}
+.intro{border:1px solid rgba(0,0,0,.06);border-radius:18px;box-shadow:var(--sh);background:rgba(255,255,255,.94);backdrop-filter:blur(8px);padding:18px 20px;max-width:360px;color:#1d1c1a}
+.intro .me{align-items:flex-start;gap:14px}.me img{width:56px;height:56px;border:0}
+.intro h1{font-size:40px;margin-top:-2px}
+.intro p{display:block!important;margin:4px 0 0;font-size:14.5px;line-height:1.45;color:#55524c}
+.intro .btns{margin-top:14px;align-items:center}
+.btn{border:0;border-radius:999px;background:var(--acc);color:var(--acci);font-weight:600;padding:10px 18px;box-shadow:none;gap:8px}
+.btn.ghost{background:transparent;color:inherit;border:1px solid var(--line)}
+.btn .live{width:8px;height:8px;border-radius:50%;background:#ff5a4e;box-shadow:0 0 0 0 rgba(255,90,78,.6);animation:pulse 1.6s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(255,90,78,0)}100%{box-shadow:0 0 0 0 rgba(255,90,78,0)}}
+.intro .skip{color:#55524c;font-weight:500;text-decoration:none;font-size:14px}.intro .skip:hover{color:#1d1c1a}
+.ride,.score,.toast,.chips,#reset,#motion,#night,#season,.hint{display:none!important}
+.radio{opacity:0;transform:translateY(8px);transition:.3s;pointer-events:none;border-radius:14px;background:rgba(20,20,19,.92);box-shadow:var(--sh)}
+.radio.on{opacity:1;transform:none}
+.radio b{color:#ffcf5a;font-weight:600}
+.ctrls{border:1px solid rgba(0,0,0,.08);border-radius:12px;box-shadow:var(--sh)}
+.ctrls button{border-left-color:#eee;font-weight:500}
+.stage.pre #pins{opacity:0!important;pointer-events:none!important}
+.panel{border:1px solid rgba(0,0,0,.06);border-radius:18px;box-shadow:var(--sh)}
+.panel h3{font-size:30px}.panel .role{font-weight:500;color:#55524c}
+.panel .tag{background:#e6f1ea;color:#1f4d38;border-radius:999px;font-weight:600}
+.panel li{font-size:15px}
+.pjr{border:1px solid #e7e2d8;border-radius:12px}
+.sec{padding:88px 0}
+.sec h2{font-size:clamp(40px,6vw,64px);text-transform:none;margin-bottom:10px}
+.lede{color:var(--mute);margin:0 0 36px;font-size:17px}
+.tl{border-top:1px solid var(--line)}
+.wr{display:grid;grid-template-columns:140px minmax(0,1fr) auto;gap:24px;padding:26px 0;border-bottom:1px solid var(--line);align-items:start}
+.wd{color:var(--mute);font-size:14px;padding-top:6px}
+.wr h3{font-size:28px}
+.wr .wro{margin:2px 0 6px;color:var(--mute);font-size:14.5px}
+.wr p{margin:0;max-width:640px}
+.wm{border:1px solid var(--line);background:none;border-radius:999px;padding:8px 14px;font-size:13px;color:var(--mute);min-height:38px}
+.wm:hover{color:var(--ink);border-color:var(--ink)}
+@media(max-width:760px){.wr{grid-template-columns:minmax(0,1fr) auto;gap:4px 16px}.wd{grid-column:1/-1;padding:0}}
+#projects{background:var(--soft);color:var(--ink)}
+#projects .lede{opacity:1;color:var(--mute)}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:20px}
+.pc3{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.pc3:hover{transform:translateY(-3px);box-shadow:var(--sh)}
+.pc3 .shot{aspect-ratio:16/10;overflow:hidden;border-bottom:1px solid var(--line);background:#fff}
+.pc3 img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.pc3 .in{padding:16px 18px 18px;display:flex;flex-direction:column;gap:4px}
+.pc3 .tg{font-size:12px;color:var(--acc);font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+.pc3 b{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:24px;line-height:1.15}
+.pc3 .d{color:var(--mute);font-size:15px}
+.bw{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px;margin-top:28px}
+.bwc{display:flex;flex-direction:column;gap:6px;padding:28px;border:1px solid var(--line);border-radius:18px;background:var(--card);text-decoration:none;transition:transform .2s,box-shadow .2s}
+.bwc:hover{transform:translateY(-3px);box-shadow:var(--sh)}
+.bwc .k{font-size:12px;color:var(--acc);font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+.bwc b{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:30px;line-height:1.1}
+.bwc .go{color:var(--mute);font-size:15px;margin-top:8px}
+#contact{background:var(--bg);color:var(--ink);border-top:1px solid var(--line)}
+#contact h2{color:inherit}
+.cp{color:var(--mute);margin:0 0 24px}
+.ct a{background:none;color:var(--ink);border:1px solid var(--line);border-radius:999px;font-weight:500;padding:10px 18px;min-height:44px}
+.ct a:first-child{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ct span{display:none}
+.pic{border:0;box-shadow:none;transform:none;border-radius:18px}
+footer{border-top:1px solid var(--line)}
+@media(max-width:760px){.intro{left:12px;right:12px;top:12px;max-width:none}.intro h1{font-size:34px}.sec{padding:64px 0}}
+</style>
 </body>
 </html>

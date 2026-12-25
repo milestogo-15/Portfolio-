@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shelf · Shreya</title>
+<meta name="claude:search" content="A personal shelf page listing books being read, favourite books and favourite films, each as a simple card with a one-line take. A reading list and film list.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#faf8f4,#141413);--ink:light-dark(#1d1c1a,#f2efe9);--mute:light-dark(#6b6760,#a8a39a);--line:light-dark(#e7e2d8,#2c2a27);--card:light-dark(#ffffff,#1c1b19);--soft:light-dark(#f2eee6,#1a1917);--acc:light-dark(#2f6b4f,#86c9a6);--acci:light-dark(#fff,#0f2018);--sea:light-dark(#e4eef2,#16222a);--land:light-dark(#f4efe3,#24231f);--sh:0 1px 2px rgba(0,0,0,.06),0 8px 24px rgba(0,0,0,.08)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;letter-spacing:-.01em;line-height:1.05;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{position:sticky;top:0;z-index:20;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px)}
+header .wrap{display:flex;align-items:center;gap:16px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo img{width:38px;height:38px;border-radius:50%;object-fit:cover;display:block}
+.logo span{font:600 14px/1.2 Inter,sans-serif}.logo small{display:block;font-weight:400;color:var(--mute)}
+nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+nav a{text-decoration:none;font-size:15px;color:var(--mute);padding:10px 12px}
+nav a:hover,nav a[aria-current]{color:var(--ink)}
+nav a[aria-current]{text-decoration:underline;text-underline-offset:6px}
+nav .cta{background:var(--ink);color:var(--bg);border-radius:999px;padding:9px 16px}
+@media(max-width:640px){nav a:not(.cta):not([aria-current]){display:none}}
+.hero{padding:72px 0 28px}
+.hero h1{font-size:clamp(48px,8vw,88px)}
+.hero p{color:var(--mute);font-size:18px;margin:10px 0 0}
+footer{border-top:1px solid var(--line);padding:24px 0;font-size:14px;color:var(--mute);margin-top:72px}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="./"><img src="me-avatar.jpg" alt="" width="38" height="38"><span>Shreya<small>Product manager</small></span></a>
+<nav><a href="./#work">Work</a><a href="./#projects">Projects</a><a href="travel.html">Travel</a><a href="shelf.html" aria-current="page">Shelf</a><a class="cta" href="./#contact">Say hi</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>Shelf</h1><p>What I'm reading, and films I keep coming back to.</p></section>
+<style>
+.blk{margin-top:40px}
+.blk h2{font-size:34px;margin-bottom:16px;display:flex;align-items:baseline;gap:12px}
+.blk h2 span{font:500 14px Inter,sans-serif;color:var(--mute)}
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:16px}
+.it{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:6px;min-height:150px}
+.it .sp{width:36px;height:6px;border-radius:3px;background:var(--acc)}
+.it b{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:24px;line-height:1.15;margin-top:8px}
+.it .by{color:var(--mute);font-size:14px}
+.it .tk{font-size:15px;margin-top:auto}
+.empty{border:1px dashed var(--line);border-radius:16px;padding:22px;color:var(--mute);font-size:15px}
+</style>
+<div id="shelf"></div>
+</main>
+<footer><div class="wrap">Shreya · Bengaluru · shreyaj.in</div></footer>
+<script>
+{
+/* Add entries here: {title, by, year, take} */
+const SHELF=[
+{id:"reading",name:"Reading now",items:[]},
+{id:"books",name:"Books I love",items:[]},
+{id:"films",name:"Films I love",items:[]}];
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.getElementById("shelf").innerHTML=SHELF.map(s=>`<section class="blk"><h2>${s.name}<span>${s.items.length||""}</span></h2>${s.items.length?`<div class="shelf">${s.items.map(i=>`<div class="it"><span class="sp"></span><b>${esc(i.title)}</b><span class="by">${esc([i.by,i.year].filter(Boolean).join(" · "))}</span>${i.take?`<span class="tk">${esc(i.take)}</span>`:""}</div>`).join("")}</div>`:`<div class="empty">Coming soon.</div>`}</section>`).join("");
+}
+</script>
+</body>
+</html>
